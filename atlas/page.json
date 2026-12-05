@@ -52,21 +52,23 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 8,
+      "assigned": 0,
+      "changed": 5,
       "moved": 0,
-      "parts": 1,
-      "removed": 0
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-19; 8 files changed content.",
+        "sentence": "Nothing structural changed since 2026-11-19; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "07c681ff93b2de2f74b55aab145993d0a6dc1f23",
-      "generatedAt": "2026-11-19T19:48:25.935Z"
+      "commit": "3463703abcf5a676e144f2fff8281c024374868a",
+      "generatedAt": "2026-11-19T20:30:21.370Z"
     },
     "unchanged": true
   },
@@ -75,7 +77,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "3463703abcf5a676e144f2fff8281c024374868a",
+  "commit": "cb1bced5f55210c802dc128294a473747de95da5",
   "defaultBranch": "main",
   "derived": "8 parts, mostly Python (33 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.",
   "doors": [
@@ -265,7 +267,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "tests/fixtures/MANIFEST.json",
@@ -280,7 +282,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-19T20:30:21.370Z",
+  "generatedAt": "2026-12-05T18:16:17.072Z",
   "limits": [
     "2 imports could not be resolved: `tests/test_packaging.py` imports a path built at run time, twice.",
     "1 write and 3 reads use paths built at run time and are not named here.",
