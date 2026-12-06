@@ -6,8 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this pr
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
 ### Fixed
-- **The seven translated READMEs carry the two paragraphs on measured entries.** `README.md` gained them with the first `STUDIO_MEASURED` entry (2026-08-14), after the translations were made, so `README.es.md`, `README.fr.md`, `README.hi.md`, `README.it.md`, `README.ja.md`, `README.pt-BR.md` and `README.zh.md` had been stale since 1.0.0. Translated locally with TranslateGemma 27B from a plain-English rendering of the same content, then corrected by hand.
+- Declared explicit 4-hint MCP `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on `preflight` tool ([#14](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/14)).
+- Added M8ven Live Score badge ([#13](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/13)), pinned Atlas 1.28.0 ([#12](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/12)), and resolved `site/` dependency advisories ([#11](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/11)).
 
 ## [1.1.0] - 2026-11-19
 
