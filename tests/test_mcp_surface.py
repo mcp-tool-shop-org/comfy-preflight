@@ -131,6 +131,48 @@ def test_the_tool_schema_exposes_no_skip_shaped_argument():
     assert not (properties & forbidden)
 
 
+# ---------------------------------------------------------------------------------------------
+# M8ven: every registered tool declares all four boolean annotation hints, explicitly.
+# ---------------------------------------------------------------------------------------------
+
+BOOLEAN_HINTS = ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint")
+
+
+def test_tools_list_emits_all_four_boolean_hints_on_every_registered_tool():
+    """The anti-Caution rule: a tool whose effect a caller cannot read off its annotations must
+    be treated as though it could do anything. So every tool `tools/list` returns has to state
+    all four hints as explicit booleans — a null hint (the SDK's default) IS the Caution. This
+    asserts the wire shape (camelCase, by_alias) a client actually receives, over every tool
+    rather than only the one this server happens to register today."""
+    server = mcp_server.build_server()
+    tools = asyncio.run(server.list_tools())
+    assert tools, "the server registered no tools to annotate"
+    for tool in tools:
+        assert tool.annotations is not None, f"{tool.name} declares no annotations at all"
+        wire = tool.annotations.model_dump(by_alias=True)
+        for hint in BOOLEAN_HINTS:
+            assert isinstance(wire.get(hint), bool), (
+                f"{tool.name} does not declare {hint} as an explicit boolean; "
+                f"got {wire.get(hint)!r}. A null hint is the Caution this test exists to catch."
+            )
+
+
+def test_the_preflight_tool_is_annotated_as_the_pure_read_it_is():
+    """The hints are the audited behaviour of run_preflight(), not decoration. It parses an
+    inline graph and computes a verdict — spawning no subprocess, writing or deleting no file,
+    opening no socket — so it is read-only, non-destructive, idempotent and closed-world. If the
+    handler ever grew a subprocess, a write or a network call, readOnlyHint would have to flip to
+    False and this pin would fail first."""
+    server = mcp_server.build_server()
+    tools = asyncio.run(server.list_tools())
+    tool = next(t for t in tools if t.name == mcp_server.TOOL_NAME)
+    wire = tool.annotations.model_dump(by_alias=True)
+    assert wire["readOnlyHint"] is True
+    assert wire["destructiveHint"] is False
+    assert wire["idempotentHint"] is True
+    assert wire["openWorldHint"] is False
+
+
 def test_calling_the_tool_through_the_sdk_returns_the_structured_result():
     """End to end through the SDK's own dispatch, not just the Python function."""
     server = mcp_server.build_server()
