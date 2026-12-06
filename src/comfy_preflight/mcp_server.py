@@ -69,6 +69,34 @@ TOOL_DESCRIPTION = (
     "is not a guard - call preflight() in-process on the submit path."
 )
 
+# The MCP tool-behaviour hints for the one tool this server exposes, stated as plain booleans
+# here — not built from the optional `mcp` SDK — so the rationale lives beside the handler and
+# stays assertable with the extra absent. build_server() turns this into a
+# `mcp.types.ToolAnnotations` at registration time.
+#
+# All FOUR hints are given EXPLICITLY rather than left to default to null. An unstated hint is
+# what the sandbox reports as a Caution, because a tool whose effect a caller cannot read off its
+# annotations is one that must be treated as though it could do anything. The values are the
+# audited behaviour of run_preflight(), not aspiration:
+#
+#   read_only_hint=True     the handler parses the inline graph and computes a verdict. It spawns
+#                           no subprocess, writes or deletes no file, and opens no socket — the
+#                           whole package reaches neither the filesystem nor the network through
+#                           its inputs, and the graph arrives inline rather than as a path. This
+#                           hint is True ONLY because that audit came back empty.
+#   destructive_hint=False  a read-only call destroys nothing. Stated rather than left to the
+#                           SDK's read-only default, so the wire annotation is complete.
+#   idempotent_hint=True    a pure function of its arguments: the same graph in yields the same
+#                           verdict out, with no state carried between calls.
+#   open_world_hint=False   a closed domain. It operates only on the graph handed to it; it
+#                           submits nothing and contacts no provider.
+PREFLIGHT_ANNOTATIONS: dict[str, bool] = {
+    "read_only_hint": True,
+    "destructive_hint": False,
+    "idempotent_hint": True,
+    "open_world_hint": False,
+}
+
 
 class MissingDependency(RuntimeError):
     """Raised when the MCP surface is used without the optional `mcp` extra installed."""
@@ -168,11 +196,17 @@ def build_server():
             "preflight() into the code that submits."
         ),
     )
+    # Imported here, not at module load: `mcp` is an optional extra, and the server was just
+    # constructed through _server_class(), so the SDK is known present by this line. Keeping the
+    # import lazy preserves `import comfy_preflight.mcp_server` working with the extra absent.
+    from mcp.types import ToolAnnotations
+
     server.add_tool(
         run_preflight,
         name=TOOL_NAME,
         title="Preflight a ComfyUI workflow graph",
         description=TOOL_DESCRIPTION,
+        annotations=ToolAnnotations(**PREFLIGHT_ANNOTATIONS),
         structured_output=True,
     )
     return server
