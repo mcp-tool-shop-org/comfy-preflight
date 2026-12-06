@@ -14,6 +14,8 @@
   <a href="https://mcp-tool-shop-org.github.io/comfy-preflight/"><img src="https://img.shields.io/badge/landing%20page-live-2ea043" alt="Landing page"></a>
 </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/comfy-preflight)](https://m8ven.ai/mcp/mcp-tool-shop-org/comfy-preflight?s=readme)
+
 <p align="center">
   <strong>A gate that runs on a ComfyUI workflow graph in the seconds before it is submitted,</strong><br>
   and halts a submission that would spend credits producing a known-wrong result.<br>
