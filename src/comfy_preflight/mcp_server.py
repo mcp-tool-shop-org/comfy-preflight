@@ -138,24 +138,40 @@ def run_preflight(
 
     dims: tuple[int, int] | None = None
     if input_dims is not None:
-        if len(input_dims) != 2:
+        if not isinstance(input_dims, (list, tuple)) or len(input_dims) != 2:
+            got = len(input_dims) if isinstance(input_dims, (list, tuple)) else type(input_dims).__name__
             raise ValueError(
-                f"input_dims must be [width, height]; got {len(input_dims)} value(s)"
+                f"input_dims must be [width, height]; got {got} value(s)"
             )
-        dims = (int(input_dims[0]), int(input_dims[1]))
+        w, h = input_dims[0], input_dims[1]
+        if isinstance(w, bool) or isinstance(h, bool) or not isinstance(w, int) or not isinstance(h, int):
+            raise ValueError("input_dims must be [width, height] integers")
+        dims = (int(w), int(h))
 
     consumer: tuple[str, str] | None = None
     if consumer_input is not None:
+        if not isinstance(consumer_input, str):
+            raise ValueError(f"consumer_input must look like '6.model'; got {consumer_input!r}")
         node_id, _, name = consumer_input.partition(".")
         if not node_id or not name:
             raise ValueError(f"consumer_input must look like '6.model'; got {consumer_input!r}")
         consumer = (node_id, name)
 
-    node_schema = (
-        NodeSchema(inputs_by_class={cls: frozenset(names) for cls, names in schema.items()})
-        if schema is not None
-        else None
-    )
+    node_schema: NodeSchema | None = None
+    if schema is not None:
+        if not isinstance(schema, dict) or not all(
+            isinstance(cls, str)
+            and isinstance(names, list)
+            and all(isinstance(n, str) for n in names)
+            for cls, names in schema.items()
+        ):
+            raise ValueError("schema must be an object of {class_type: [input names]}")
+        node_schema = NodeSchema(
+            inputs_by_class={cls: frozenset(names) for cls, names in schema.items()}
+        )
+
+    if not isinstance(family, str):
+        raise ValueError(f"family must be a string; got {type(family).__name__}")
 
     try:
         result = preflight(

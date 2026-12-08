@@ -62,6 +62,7 @@ from __future__ import annotations
 
 import dataclasses
 import enum
+import math
 import re
 from collections.abc import Mapping
 
@@ -243,6 +244,8 @@ class MeasuredLadder:
         bracketing rungs are two readings, not a range, and the caller is handed both rather than
         a number nobody measured.
         """
+        if math.isnan(value):
+            raise ValueError("MeasuredLadder.nearest requires a non-NaN value")
         ordered = self.ordered
         exact = tuple(rung for rung in ordered if rung.value == value)
         if exact:

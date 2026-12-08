@@ -33,7 +33,11 @@ dependencies = []
 # ImportErrors on first use, which is the same defect class as a console script pointing at an
 # absent module.
 mcp = ["mcp>=2.0"]
-dev = ["pytest>=8.0", "pytest-cov>=5.0", "mcp>=2.0"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "mcp>=2.0", "ruff>=0.8.0", "pip-audit>=2.7.0", "build>=1.2.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.8.0", "pip-audit>=2.7.0", "build>=1.2.0"]
+binary = ["pyinstaller==6.22.0"]
 
 # The console script, restored now that the CLI it names exists. The scaffold declared this
 # entry before any CLI module did, which installs a command that raises ImportError on first
@@ -55,3 +59,16 @@ testpaths = ["tests"]
 # -O / PYTHONOPTIMIZE strips `assert`. This project's gates `raise`; the test suite is
 # also run under -O in CI to prove the gates survive it. See tests/test_gates_survive_O.py
 addopts = "-q"
+filterwarnings = [
+  "error",
+  "ignore:assertions not in test modules or plugins will be ignored:pytest.PytestConfigWarning",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["site", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

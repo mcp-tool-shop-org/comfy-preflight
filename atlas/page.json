@@ -7,6 +7,18 @@
   ],
   "breaks": [
     {
+      "doors": 3,
+      "importedBy": [
+        "fuzz"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "src",
+      "partLabel": "src"
+    },
+    {
       "doors": 2,
       "importedBy": [],
       "importedByTests": [],
@@ -18,14 +30,14 @@
       ]
     },
     {
-      "doors": 3,
+      "doors": 2,
       "importedBy": [],
       "importedByTests": [
         "tests"
       ],
       "kind": "part",
-      "name": "src",
-      "partLabel": "src"
+      "name": "fuzz",
+      "partLabel": "fuzz"
     },
     {
       "doors": 2,
@@ -51,35 +63,79 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 6,
       "assigned": 0,
-      "changed": 5,
+      "changed": 20,
       "moved": 0,
-      "parts": 3,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "fuzz now imports src.",
+        "subjects": [
+          "fuzz",
+          "src"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "tests now imports fuzz.",
+        "subjects": [
+          "tests",
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's pull request trigger now also names `fuzz/**` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `fuzz/**` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-19; 5 files changed content.",
+        "sentence": "6 files added and 20 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3463703abcf5a676e144f2fff8281c024374868a",
-      "generatedAt": "2026-11-19T20:30:21.370Z"
+      "commit": "cb1bced5f55210c802dc128294a473747de95da5",
+      "generatedAt": "2026-12-05T18:16:17.072Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "cb1bced5f55210c802dc128294a473747de95da5",
+  "commit": "ccb29784bf17a41ce120836dcb4346a787c834f4",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Python (33 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.",
+  "derived": "9 parts, mostly Python (35 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.",
   "doors": [
     {
       "checks": [
@@ -106,7 +162,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 14
+          "files": 15
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -120,8 +181,8 @@
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 10 paths",
-        "on a push touching 10 paths",
+        "on a pull request touching 12 paths",
+        "on a push touching 12 paths",
         "or by hand"
       ]
     },
@@ -153,7 +214,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 14
+          "files": 15
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -201,6 +267,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`7 19 * * 5`), Friday at 19:07 UTC",
         "or by hand"
       ]
     },
@@ -262,6 +351,16 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "src"
@@ -282,7 +381,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:16:17.072Z",
+  "generatedAt": "2026-12-08T08:59:40.743Z",
   "limits": [
     "2 imports could not be resolved: `tests/test_packaging.py` imports a path built at run time, twice.",
     "1 write and 3 reads use paths built at run time and are not named here.",
@@ -294,13 +393,14 @@
     ".github": ".github",
     "bin": "bin",
     "docs": "docs",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "site": "the site",
     "src": "src",
     "tests": "tests",
     "tools": "tools"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/comfy-preflight",
   "sequences": [],
@@ -324,10 +424,10 @@
   "startReason": "This path follows comfy-preflight (a command people run, from pyproject.toml) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 85,
+  "testFiles": 86,
   "testedBy": {
     "bin": 0,
-    "src": 12,
+    "src": 13,
     "tools": 0
   },
   "testedCodeParts": 3,

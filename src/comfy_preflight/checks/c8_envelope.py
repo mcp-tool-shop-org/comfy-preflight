@@ -48,6 +48,7 @@ documents nothing, and the studio measured this. Neither sentence replaces the o
 from __future__ import annotations
 
 import dataclasses
+import math
 
 from comfy_preflight.envelope import (
     CHECKPOINT_INPUT_NAMES,
@@ -100,7 +101,11 @@ def _numeric(value: object) -> float | None:
     if isinstance(value, bool):  # bool is an int subclass; a strength is not a bool
         return None
     if isinstance(value, (int, float)):
-        return float(value)
+        try:
+            number = float(value)
+        except OverflowError:
+            return None
+        return number if math.isfinite(number) else None
     return None
 
 

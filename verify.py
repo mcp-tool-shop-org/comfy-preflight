@@ -56,10 +56,19 @@ def main() -> int:
     py = sys.executable
 
     # ---- 1. the suite, in all three interpreter modes ------------------------------------
+    opt_warn = "ignore:assertions not in test modules or plugins will be ignored:pytest.PytestConfigWarning"
     legs = [
-        ("pytest (normal)", [py, "-m", "pytest", "-q"], None),
-        ("pytest (-O, assert-stripped)", [py, "-O", "-m", "pytest", "-q"], None),
-        ("pytest (PYTHONOPTIMIZE=1)", [py, "-m", "pytest", "-q"], {"PYTHONOPTIMIZE": "1"}),
+        ("pytest (normal)", [py, "-m", "pytest", "-W", "error", "-q"], None),
+        (
+            "pytest (-O, assert-stripped)",
+            [py, "-O", "-m", "pytest", "-W", "error", "-W", opt_warn, "-q"],
+            None,
+        ),
+        (
+            "pytest (PYTHONOPTIMIZE=1)",
+            [py, "-m", "pytest", "-W", "error", "-W", opt_warn, "-q"],
+            {"PYTHONOPTIMIZE": "1"},
+        ),
     ]
     # ci.yml sets COVERAGE_LEG to 'true' on the one cell whose reports go to Codecov.
     # There the normal leg also measures coverage and writes JUnit results, both at the

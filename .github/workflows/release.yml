@@ -6,39 +6,34 @@ name: Release
 # filename, so it must never be renamed; npm masks that failure as a 404 rather
 # than an auth error.
 #
-# Publishing here rather than chaining a downstream workflow is deliberate: a
-# Release created with GITHUB_TOKEN does NOT fire `release: published`
-# (GitHub's recursion guard), which silently skips the registries.
-#
-# No tokens. Both publishes are OIDC trusted publishing, which is why there is
-# no NPM_TOKEN or PYPI_TOKEN secret on this repo and must never be one.
+# Immutable-release flow (org-wide Immutable Releases = All repositories):
+#   1. Build and smoke-test SHA256-pinned PyInstaller binaries (`linux-x64`, `win-x64`)
+#      using locked `uv.lock` dependencies (`uv sync --frozen`).
+#   2. Verify tag parity across all 4 version sites, run `ruff check` + `verify.py`,
+#      and build sdist + wheel via `uv build`.
+#   3. Attest SLSA build provenance (`actions/attest-build-provenance`) and sign all
+#      release artifacts into `<artifact>.sigstore.json` bundles via keyless Cosign OIDC.
+#   4. Stage all assets onto a `--draft` GitHub Release FIRST, publish PyPI + npm via
+#      OIDC Trusted Publishing, and seal the immutable release at the very end with
+#      `gh release edit "$RELEASE_TAG" --draft=false`.
 
 on:
   push:
     tags: ['v*']
-  # The `tag` input is what makes a HALF-PUBLISHED release finishable. v1.0.0 published to
-  # PyPI and then failed at npm; without this, a dispatch from `main` would set
-  # GITHUB_REF_NAME to "main", the version gate would refuse it, and the only way to get npm
-  # to 1.0.0 would be a version bump that leaves the two registries permanently out of step.
-  # With it, the run checks out the TAG and publishes exactly what the tag contains.
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to release (e.g. v1.0.0). Defaults to the ref this runs on.'
+        description: 'Tag to release (e.g. v1.1.1). Defaults to the ref this runs on.'
         required: false
         type: string
 
 permissions:
-  contents: write      # GitHub Release + asset upload
-  id-token: write      # OIDC for BOTH npm provenance and PyPI trusted publishing
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
-# One resolved release ref for both jobs: the dispatch input when given, otherwise the tag
-# that was pushed. Every step below reads RELEASE_TAG rather than GITHUB_REF_NAME, so a
-# dispatched re-run of an existing tag behaves identically to the original tag push.
 env:
   RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
@@ -47,8 +42,6 @@ jobs:
   # The binaries npm-launcher downloads. Naming is LOCKED by its platform table:
   # <tool>-<version>-<os>-<arch>[.exe], where win32 maps to the string "win",
   # not "windows". A mismatch here is a 404 at the user's npx.
-  # macOS is not built — the org drops it at ~10x Linux cost; darwin users get
-  # npm-launcher's own "no checksum for asset" error listing what does exist.
   # ---------------------------------------------------------------------------
   binaries:
     name: Build ${{ matrix.label }}
@@ -66,41 +59,22 @@ jobs:
             ext: '.exe'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
 
-      - name: Install the package with the mcp extra, and PyInstaller
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install ".[mcp]"
-          python -m pip install pyinstaller==6.22.0
+      - name: Sync locked package with mcp extra and PyInstaller
+        run: uv sync --frozen --no-dev --extra mcp --group binary
 
-      # The binary is the CLI, which carries the `mcp` verb — so one artifact
-      # serves both doors and `npx @mcptoolshop/comfy-preflight mcp` reaches the
-      # stdio server on a machine with no Python at all.
-      #
-      # `--collect-submodules mcp.server`, NOT `mcp` — and the difference failed
-      # a release. The SDK's `mcp.cli` imports typer and calls sys.exit(1) at
-      # import time when typer is absent; `collect_submodules` walks the package
-      # by IMPORTING every submodule, so pointing it at `mcp` executes that exit
-      # inside PyInstaller's isolated analysis child and aborts the build with
-      # "Child process call to _collect_submodules() failed".
-      #
-      # `--exclude-module mcp.cli` does NOT save you: the exclusion applies to
-      # what gets bundled, after collection has already imported it. Narrowing
-      # the collection root is the fix. Collection is needed at all because the
-      # CLI reaches the SDK through two lazy imports (the `mcp` verb imports
-      # mcp_server, which imports MCPServer inside a function), which static
-      # analysis does not follow.
       - name: Build the single-file binary
         shell: bash
         run: |
-          pyinstaller --onefile --name comfy-preflight \
+          uv run --frozen pyinstaller --onefile --name comfy-preflight \
             --collect-submodules mcp.server \
             --exclude-module mcp.cli \
             --exclude-module typer \
@@ -117,9 +91,6 @@ jobs:
              "out/comfy-preflight-${VERSION}-${{ matrix.label }}${{ matrix.ext }}"
           ls -l out/
 
-      # A VERB, not --help. The binary is smoke-tested on a real graph from a
-      # scratch directory, and the recorded 1066 frame must exit 1 — a binary
-      # that only ever returns 0 would not prove the gate survived freezing.
       - name: Smoke-test the binary before it can ever reach a user
         shell: bash
         run: |
@@ -127,21 +98,22 @@ jobs:
           VERSION="${RELEASE_TAG#v}"
           BIN="$PWD/out/comfy-preflight-${VERSION}-${{ matrix.label }}${{ matrix.ext }}"
           chmod +x "$BIN" || true
-          mkdir -p /tmp/smoke
-          cp tests/fixtures/graphs/facet_next__E12_twins__graphs__workflow_twin_0.json /tmp/smoke/graph.json
-          cd /tmp/smoke
+          SMOKE_DIR="$(mktemp -d)"
+          cp tests/fixtures/graphs/facet_next__E12_twins__graphs__workflow_twin_0.json "$SMOKE_DIR/graph.json"
+          pushd "$SMOKE_DIR" >/dev/null
           "$BIN" --version
           "$BIN" check graph.json --json > out.json
-          python -c "import json;d=json.load(open('out.json'));assert d['checks_run']==[1,2,4,5,8],d['checks_run']"
+          popd >/dev/null
+          uv run --frozen python -c "import json, pathlib, sys; d = json.loads(pathlib.Path(sys.argv[1]).read_text()); sys.exit(0 if d['checks_run'] == [1, 2, 4, 5, 8] else 1)" "$SMOKE_DIR/out.json"
           rc=0
-          "$BIN" check graph.json --input-dims 1066x1024 > /dev/null 2>&1 || rc=$?
+          "$BIN" check "$SMOKE_DIR/graph.json" --input-dims 1066x1024 > /dev/null 2>&1 || rc=$?
           if [ "$rc" -ne 1 ]; then
             echo "::error::the recorded 1066 halt exited $rc, expected 1" >&2
             exit 1
           fi
           echo "the binary runs a verb and the 1066 halt still exits 1"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binary-${{ matrix.label }}
           path: out/*
@@ -149,41 +121,54 @@ jobs:
 
   # ---------------------------------------------------------------------------
   release:
-    name: Publish PyPI + npm, cut the Release
+    name: Publish PyPI + npm, cut Immutable Signed Release
     needs: binaries
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write      # Draft GitHub Release + asset upload + publish seal
+      id-token: write      # OIDC for npm provenance, PyPI trusted publishing, and Cosign
+      attestations: write  # SLSA build provenance attestations
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.RELEASE_TAG }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
 
-      - uses: actions/setup-node@v4
+      # Exact Node 26.14.0 bundles npm 11.21.3 natively for OIDC Trusted Publishing
+      # without any unpinned runtime `npm install -g npm@latest` step.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26.14.0'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
-      # THE VERSION GATE. Four sites declare this version and all four must
-      # match the tag, because bin/comfy-preflight.js pins an EXACT tag and
-      # asset name. Drift ships a wrapper that 404s at a user's npx rather than
-      # failing here.
+      - name: Strip _authToken from npmrc so OIDC can exchange
+        run: |
+          unset NODE_AUTH_TOKEN
+          for rc in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" .npmrc; do
+            if [ -n "$rc" ] && [ -f "$rc" ]; then
+              sed -i '/_authToken/d' "$rc"
+            fi
+          done
+
+      - name: Sync frozen dependencies
+        run: uv sync --frozen --all-extras --dev
+
       - name: Verify tag matches every declared version
         run: |
           TAG="${RELEASE_TAG#v}"
-          PYPROJECT=$(python -c "import tomllib,pathlib;print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")
+          PYPROJECT=$(uv run --frozen python -c "import tomllib,pathlib;print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")
           PKGJSON=$(node -p "require('./package.json').version")
-          # Extracted with python, NOT a node one-liner: the obvious node version
-          # uses a regex replacement containing $1, and bash expands $1 inside
-          # double quotes to an empty positional parameter.
-          BINJS=$(python -c "import re,pathlib;print(re.search(r'version:\s*\"([^\"]+)\"', pathlib.Path('bin/comfy-preflight.js').read_text()).group(1))")
-          BINTAG=$(python -c "import re,pathlib;print(re.search(r'tag:\s*\"([^\"]+)\"', pathlib.Path('bin/comfy-preflight.js').read_text()).group(1))")
-          DUNDER=$(python -c "import re,pathlib;print(re.search(r'__version__ = \"([^\"]+)\"', pathlib.Path('src/comfy_preflight/__init__.py').read_text()).group(1))")
+          BINJS=$(uv run --frozen python -c "import re,pathlib;print(re.search(r'version:\s*\"([^\"]+)\"', pathlib.Path('bin/comfy-preflight.js').read_text()).group(1))")
+          BINTAG=$(uv run --frozen python -c "import re,pathlib;print(re.search(r'tag:\s*\"([^\"]+)\"', pathlib.Path('bin/comfy-preflight.js').read_text()).group(1))")
+          DUNDER=$(uv run --frozen python -c "import re,pathlib;print(re.search(r'__version__ = \"([^\"]+)\"', pathlib.Path('src/comfy_preflight/__init__.py').read_text()).group(1))")
           if [ "$BINTAG" != "$RELEASE_TAG" ]; then
             echo "::error::bin/comfy-preflight.js pins tag $BINTAG but this release is $RELEASE_TAG - npm-launcher would fetch the wrong release"
             exit 1
@@ -196,15 +181,12 @@ jobs:
           done
           [ "$fail" -eq 0 ]
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: binary-*
           merge-multiple: true
           path: assets
 
-      # GNU coreutils format, two spaces — npm-launcher's parseChecksumsTxt
-      # matches /^([a-f0-9]{64})\s{1,2}(.+)$/ and keys the map on the BASENAME,
-      # so this must be generated from inside the directory.
       - name: Generate checksums
         run: |
           VERSION="${RELEASE_TAG#v}"
@@ -212,68 +194,87 @@ jobs:
           sha256sum * > "checksums-${VERSION}.txt"
           cat "checksums-${VERSION}.txt"
 
-      # The full verify gate: suite in three interpreter modes, sdist + wheel,
-      # and the wheel installed into a clean venv running a real VERB from
-      # outside the checkout. This is the same command CI runs and the same one
-      # the rig runs, so none of the three can be green on something the others
-      # are not.
-      - name: Verify
+      - name: Lint and verify
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]" build
-          python verify.py
+          uv run --frozen ruff check
+          uv run --frozen python verify.py
 
-      # The Release must exist WITH its assets before anyone can npx: the
-      # launcher fetches checksums + binary from this tag at run time.
-      - name: Cut the GitHub Release with binaries + dists
+      - name: Build distributions with uv
+        run: |
+          rm -rf dist
+          uv build
+
+      - name: Stage release assets for provenance and signing
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          cp assets/* dist/*.whl dist/*.tar.gz release-assets/
+          ls -la release-assets/
+
+      - name: Attest SLSA build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'release-assets/*'
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign release artifacts (.sigstore.json)
+        run: |
+          set -euo pipefail
+          for artifact in release-assets/*; do
+            cosign sign-blob --yes --bundle "${artifact}.sigstore.json" "${artifact}"
+          done
+
+      - name: Stage draft GitHub Release with signed binaries + dists
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           NOTES=".github/release-notes-${RELEASE_TAG}.md"
-          # A partial release leaves the GitHub Release already created. Re-creating it would
-          # abort the job before the registry publishes that still need to run, so an existing
-          # release is uploaded into rather than treated as an error.
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            echo "release ${RELEASE_TAG} already exists; uploading assets into it"
-            gh release upload "${RELEASE_TAG}" assets/* dist/* --clobber
-            exit 0
-          fi
-          if [ -f "$NOTES" ]; then
+            IS_DRAFT="$(gh release view "${RELEASE_TAG}" --json isDraft --jq '.isDraft')"
+            if [ "$IS_DRAFT" = "true" ]; then
+              echo "draft release ${RELEASE_TAG} exists; updating staged assets"
+              gh release upload "${RELEASE_TAG}" release-assets/* --clobber
+            else
+              echo "immutable release ${RELEASE_TAG} is already published; skipping asset mutation"
+            fi
+          elif [ -f "$NOTES" ]; then
             gh release create "${RELEASE_TAG}" \
+              --draft \
               --title "comfy-preflight ${RELEASE_TAG}" \
-              --notes-file "$NOTES" --verify-tag assets/* dist/*
+              --notes-file "$NOTES" --verify-tag release-assets/*
           else
             gh release create "${RELEASE_TAG}" \
+              --draft \
               --title "comfy-preflight ${RELEASE_TAG}" \
-              --generate-notes --verify-tag assets/* dist/*
+              --generate-notes --verify-tag release-assets/*
           fi
 
-      # `skip-existing` makes a PARTIAL release retryable, and it was earned: v1.0.0 published
-      # to PyPI and then failed at the npm step, which left no way to retry npm — a re-run
-      # would die on PyPI's "version already exists" before ever reaching npm, and the tag
-      # cannot be moved once a registry has seen it.
       - name: Publish to PyPI (OIDC trusted publishing)
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           skip-existing: true
 
-      # Node 22 ships npm 10.9, which signs provenance but cannot negotiate the
-      # OIDC auth path (the registry PUT returns a misleading 404). In-place
-      # `npm i -g npm@latest` races the bundled arborist and breaks, so install
-      # into a sandbox and shadow it on PATH.
-      - name: Install npm >=11.5 in a sandbox for OIDC
-        run: |
-          SANDBOX="$HOME/.npm-cli-sandbox"
-          mkdir -p "$SANDBOX"
-          pushd "$SANDBOX" >/dev/null
-          echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json
-          npm install --no-save --no-audit --no-fund --silent npm@latest
-          popd >/dev/null
-          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
-          "$SANDBOX/node_modules/.bin/npm" --version
-
       - name: npm pack dry-run (verify tarball shape)
         run: npm pack --dry-run
 
       - name: Publish to npm with provenance (OIDC trusted publisher)
-        run: npm publish --provenance --access public
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} already published on npm; skipping"
+          else
+            npm publish --provenance --access public --ignore-scripts
+          fi
+
+      - name: Publish immutable GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IS_DRAFT="$(gh release view "${RELEASE_TAG}" --json isDraft --jq '.isDraft')"
+          if [ "$IS_DRAFT" = "true" ]; then
+            gh release edit "${RELEASE_TAG}" --draft=false
+          fi

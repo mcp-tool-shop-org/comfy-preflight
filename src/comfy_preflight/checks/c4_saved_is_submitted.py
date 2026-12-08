@@ -183,4 +183,4 @@ def check_saved_is_submitted(saved: Graph, submitted: Graph) -> CheckResult:
 
 def _sort_key(node_id: str) -> tuple[int, int | str]:
     """Numeric order where ids are numeric, lexical otherwise, so defects list predictably."""
-    return (0, int(node_id)) if node_id.isdigit() else (1, node_id)
+    return (0, int(node_id)) if (node_id.isascii() and node_id.isdigit()) else (1, node_id)
