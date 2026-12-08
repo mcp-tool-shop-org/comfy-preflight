@@ -14,7 +14,8 @@ is what is actually promised, not a corporate SLA copied in.
 
 | version | supported |
 |---|---|
-| 1.0.x | ✅ current — fixes land here |
+| 1.1.x | ✅ current — fixes land here |
+| 1.0.x | ❌ superseded by 1.1.x |
 | < 1.0 | ❌ never released |
 
 Only the latest minor is supported. There is no long-term-support branch and none is implied.

@@ -23,6 +23,7 @@ need no vocabulary and are always evaluated.
 from __future__ import annotations
 
 import dataclasses
+import math
 
 # ComfyUI's built-in adapter loader classes. A custom loader outside this set is caught by
 # `SUSPECTED_LOADER_SUBSTRING` below rather than evading the scan.
@@ -75,7 +76,12 @@ class AdapterRegister:
                     "AdapterRegister(declared=True) requires `card`: declaring an adapter "
                     "without naming it cannot be checked against a graph"
                 )
-            if self.weight is None or self.weight <= 0:
+            if (
+                self.weight is None
+                or isinstance(self.weight, bool)
+                or not math.isfinite(self.weight)
+                or self.weight <= 0
+            ):
                 raise ValueError(
                     "AdapterRegister(declared=True) requires a positive `weight`; "
                     "a weight of 0.0 is not a declaration of an adapter, it is no adapter - "
@@ -132,8 +138,16 @@ class AdapterRegister:
             return frozenset(raw)
 
         weight = data.get("weight")
-        if weight is not None and not isinstance(weight, (int, float)):
-            raise ValueError("`weight` must be a number or null")
+        parsed_weight: float | None = None
+        if weight is not None:
+            if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+                raise ValueError("`weight` must be a number or null")
+            try:
+                parsed_weight = float(weight)
+            except OverflowError as exc:
+                raise ValueError("`weight` must be a finite number or null") from exc
+            if not math.isfinite(parsed_weight):
+                raise ValueError("`weight` must be a finite number or null")
         card = data.get("card")
         if card is not None and not isinstance(card, str):
             raise ValueError("`card` must be a string or null")
@@ -141,7 +155,7 @@ class AdapterRegister:
         kwargs: dict = {
             "declared": data["declared"],
             "card": card,
-            "weight": float(weight) if weight is not None else None,
+            "weight": parsed_weight,
             "known_cards": _cards("known_cards"),
             "card_aliases": _cards("card_aliases"),
         }

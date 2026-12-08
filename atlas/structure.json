@@ -9,20 +9,28 @@
       "externals": 0,
       "files": [
         {
+          "hash": "29e5cd76126f1963be63e93b310535d0841b12eb90ed6c636e4bb3127026938e",
+          "path": ".github/dependabot.yml"
+        },
+        {
           "hash": "2d3f0d210dfb54ef763c19b52b08f3b96f00fa7b4d12d19d17ecae06eab01b68",
           "path": ".github/release-notes-v1.1.0.md"
         },
         {
-          "hash": "b3f4606b9f30193654b1d03ee169b9f357a1323c80cd7a5472fe0242f52f9472",
+          "hash": "7c7636825446c5abfda9a96414330129b365ef23bba9a8ea2caf221a5f8c53f1",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fe1db5f18ca42c6e2363f0860db9c117b03a6bff39b375189f7c9d2f1882b4a1",
+          "hash": "55406ffc9a62e0508ecae619fe6d8d4b07de1f1bdcba4a7445e3e2e849ccfe92",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "f593a61a4011f383c4a1a5abc4147290485d8cf62b8ddc7b21a1da78b40532f2",
+          "hash": "9d84fbc0a8c69221664e2cc8b8890041fbe050b1769a853a5485cb7603bf1a1d",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "429add04d92f7fa00625c434bf792c157931636f0fd4e0579557db60cb834c10",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -46,7 +54,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "30fcc62f02d974a7a3c203ca59a9592adf43146564bfe00819ff60403747ba89",
+          "hash": "dd27563ceb15214fe4b061118b1fcae858014f8921afcfae9f1a4df8109e8d78",
           "importNames": [
             {
               "form": "require",
@@ -153,16 +161,146 @@
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 24
+            },
+            {
+              "in": "_exercise_cli_parsers",
+              "kind": "except",
+              "line": 73
+            },
+            {
+              "in": "_exercise_cli_parsers",
+              "kind": "raise",
+              "line": 77
+            },
+            {
+              "in": "_exercise_cli_parsers",
+              "kind": "except",
+              "line": 81
+            },
+            {
+              "in": "_exercise_cli_parsers",
+              "kind": "raise",
+              "line": 85
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "raise",
+              "line": 97
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "except",
+              "line": 102
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "raise",
+              "line": 105
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "except",
+              "line": 122
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "raise",
+              "line": 124
+            },
+            {
+              "in": "_exercise_graph",
+              "kind": "raise",
+              "line": 128
+            },
+            {
+              "in": "_exercise_json_payload",
+              "kind": "except",
+              "line": 134
+            },
+            {
+              "in": "_exercise_json_payload",
+              "kind": "except",
+              "line": 148
+            },
+            {
+              "in": "_exercise_json_payload",
+              "kind": "raise",
+              "line": 152
+            },
+            {
+              "in": "_exercise_json_payload",
+              "kind": "except",
+              "line": 156
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 172
+            },
+            {
+              "kind": "raise",
+              "line": 191
+            }
+          ],
+          "hash": "ec00a32c9a2ac69081512d0f275880313cf8939903c02d02d06863123143092c",
+          "importsFiles": [
+            "src/comfy_preflight/aggregate.py",
+            "src/comfy_preflight/checks/c1_link_topology.py",
+            "src/comfy_preflight/checks/c4_saved_is_submitted.py",
+            "src/comfy_preflight/checks/c8_envelope.py",
+            "src/comfy_preflight/cli.py",
+            "src/comfy_preflight/errors.py",
+            "src/comfy_preflight/graph.py",
+            "src/comfy_preflight/mcp_server.py",
+            "src/comfy_preflight/register.py"
+          ],
+          "path": "fuzz/fuzz_comfy_preflight.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "b305c6694511aca52769f6e916cc762696eec49f02461a7e1f68093c4b73484d",
           "path": ".gitattributes"
         },
         {
-          "hash": "662e592e631dcf5b000a4b219ae6298b019b62eb42660ed97d6cd0b0ca62da58",
+          "hash": "77597fc271c300e47cbe9ca854ad3746b5d0f75f57d9e85b65e0b97db0d5fb2a",
           "path": ".gitignore"
         },
         {
-          "hash": "57056afd43bcce1f6d77c16b0f80bd05b8aa1476c40948955d09a0b74a622709",
+          "hash": "5b2204a427ba2fb0aaf11bbd92fbc1d86709f0c1151e2035879af92cc8db8b7b",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "73a0d8eeb165e156f74535d722d615c660d12ecee8aa06d95d42fa95f7ca07cc",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -189,7 +327,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "1090a6eed6179ef8e370eff9e7e4f6c50f15690202675b2782e784779312a579",
+          "hash": "ca544ebaff3ad86a883ef8db4174dd7bfa90f94250f7f01cc6f7ef10ce979497",
           "path": "README.md"
         },
         {
@@ -205,7 +343,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "1a60e24cc71d54702f9e0262524b570309b3506b959314c66a94ba5d9ee029f7",
+          "hash": "80d3099c87686624da09008809b9969daf3c3abd3398021471131461d3616056",
           "path": "SECURITY.md"
         },
         {
@@ -221,12 +359,16 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "1d6e0a493b085362f93d5ecc5004d086ea6505af90570d15eb99d51ccd500e32",
+          "hash": "5a80433b66b614af9902c7e54001406175d5a32f087e95b02bc835ec624dee71",
           "path": "package.json"
         },
         {
-          "hash": "1c8f80e6139708c22fc1e5bf59f185c6f990a46df8f3796cca1a5c7bcded28e6",
+          "hash": "072409751cfc412a11e79eb3247db9948d1a613d9192739f0e208d8d0f48f4d2",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "3d2c45168aa664b7444e2eddaacb64836830760dcc7a306398640fc45e2e5523",
+          "path": "uv.lock"
         },
         {
           "entry": "main",
@@ -239,14 +381,14 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 137
+              "line": 146
             },
             {
               "kind": "raise",
-              "line": 169
+              "line": 178
             }
           ],
-          "hash": "f5144f6a500962ce14cf0c9f74d243356fd5e5f0f11e085729405b0f4ca50c6b",
+          "hash": "40c762b3458b5df5e6a78919f90149e8fab484110efd8cd105a6e4836496e0c0",
           "path": "verify.py",
           "sequences": []
         }
@@ -585,7 +727,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "043c61812ef897570227592fcb324d1211179b74e4a415fdae5af576789e62fa",
+          "hash": "a032918bccfe77b8a96ae824a20da06053b5ee912891e1544d5ee3fc2f244597",
           "importsFiles": [
             "src/comfy_preflight/aggregate.py",
             "src/comfy_preflight/errors.py"
@@ -749,12 +891,17 @@
           ],
           "failurePaths": [
             {
+              "in": "_weight_of",
+              "kind": "except",
+              "line": 107
+            },
+            {
               "in": "check_register_scan",
               "kind": "raise",
-              "line": 358
+              "line": 365
             }
           ],
-          "hash": "7d58dfc69e058688797cebe1fe4623549a33176d567d795fc11b0ab5cd2ad971",
+          "hash": "cc462752794ab0e74c2e11a16b1c497835400b8212212874f383644baac98126",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py",
@@ -773,7 +920,7 @@
               "line": 173
             }
           ],
-          "hash": "3eedeed13d0c8e6f43ca1fdebbba921aed233463607c1797aed9b9284b6c48a6",
+          "hash": "05ac8c9ad4b95da9e6d5f46311c25a4bb7ceda1f98deae369951eed7fb6edcd2",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py"
@@ -804,7 +951,14 @@
             "check_declared_envelope",
             "loaded_checkpoints"
           ],
-          "hash": "14f779b83f5b7db6e990a33d2f8d6c15f18da4a04c9d235abe27edf57c427c89",
+          "failurePaths": [
+            {
+              "in": "_numeric",
+              "kind": "except",
+              "line": 106
+            }
+          ],
+          "hash": "d307701e4bcf5108372c7dc710e3a48db9bc87efcbb9e9aaf010a5db7c1a38e6",
           "importsFiles": [
             "src/comfy_preflight/envelope.py",
             "src/comfy_preflight/errors.py",
@@ -822,73 +976,88 @@
           "failurePaths": [
             {
               "in": "_read_json",
-              "kind": "raise",
+              "kind": "except",
               "line": 74
             },
             {
               "in": "_read_json",
-              "kind": "except",
-              "line": 77
+              "kind": "raise",
+              "line": 75
             },
             {
               "in": "_read_json",
               "kind": "raise",
-              "line": 78
+              "line": 77
             },
             {
-              "in": "_load_graph",
+              "in": "_read_json",
               "kind": "except",
+              "line": 80
+            },
+            {
+              "in": "_read_json",
+              "kind": "raise",
+              "line": 81
+            },
+            {
+              "in": "_read_json",
+              "kind": "except",
+              "line": 84
+            },
+            {
+              "in": "_read_json",
+              "kind": "raise",
               "line": 85
             },
             {
               "in": "_load_graph",
-              "kind": "raise",
-              "line": 88
+              "kind": "except",
+              "line": 92
             },
             {
-              "in": "_parse_dims",
+              "in": "_load_graph",
               "kind": "raise",
               "line": 95
             },
             {
               "in": "_parse_dims",
+              "kind": "raise",
+              "line": 102
+            },
+            {
+              "in": "_parse_dims",
               "kind": "except",
-              "line": 98
+              "line": 105
             },
             {
               "in": "_parse_dims",
               "kind": "raise",
-              "line": 99
+              "line": 106
             },
             {
               "in": "_parse_consumer",
               "kind": "raise",
-              "line": 106
-            },
-            {
-              "in": "_load_register",
-              "kind": "except",
               "line": 113
             },
             {
               "in": "_load_register",
-              "kind": "raise",
-              "line": 114
-            },
-            {
-              "in": "_load_schema",
-              "kind": "raise",
-              "line": 127
-            },
-            {
-              "in": "_load_schema",
-              "kind": "raise",
-              "line": 131
-            },
-            {
-              "in": "main",
               "kind": "except",
-              "line": 295
+              "line": 120
+            },
+            {
+              "in": "_load_register",
+              "kind": "raise",
+              "line": 121
+            },
+            {
+              "in": "_load_schema",
+              "kind": "raise",
+              "line": 134
+            },
+            {
+              "in": "_load_schema",
+              "kind": "raise",
+              "line": 138
             },
             {
               "in": "main",
@@ -898,24 +1067,29 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 305
+              "line": 309
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 312
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 309
+              "line": 316
             },
             {
               "in": "_run_check",
               "kind": "except",
-              "line": 346
+              "line": 353
             },
             {
               "kind": "raise",
-              "line": 360
+              "line": 367
             }
           ],
-          "hash": "202dc972b4e31511838c4972320d9207f00e74e9b7a01672830ae6fcfdea0804",
+          "hash": "9b56a1d2b8368f40091eb5768368a2ae86f002d7f0d67107ccbcc28150ee9260",
           "importsFiles": [
             "src/comfy_preflight/__init__.py",
             "src/comfy_preflight/aggregate.py",
@@ -923,15 +1097,14 @@
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py",
             "src/comfy_preflight/mcp_server.py",
-            "src/comfy_preflight/register.py",
-            "src/comfy_preflight/registry.py"
+            "src/comfy_preflight/register.py"
           ],
           "path": "src/comfy_preflight/cli.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 84,
+                  "line": 91,
                   "name": "from_api_dict",
                   "target": {
                     "file": "src/comfy_preflight/graph.py"
@@ -946,7 +1119,7 @@
             {
               "calls": [
                 {
-                  "line": 104,
+                  "line": 111,
                   "name": "partition",
                   "target": null
                 }
@@ -959,7 +1132,7 @@
             {
               "calls": [
                 {
-                  "line": 112,
+                  "line": 119,
                   "name": "from_dict",
                   "target": {
                     "file": "src/comfy_preflight/register.py"
@@ -974,7 +1147,7 @@
             {
               "calls": [
                 {
-                  "line": 135,
+                  "line": 142,
                   "name": "NodeSchema",
                   "target": {
                     "file": "src/comfy_preflight/checks/c1_link_topology.py"
@@ -990,7 +1163,7 @@
               "calls": [
                 {
                   "branch": "args.verb == \"mcp\"",
-                  "line": 325,
+                  "line": 332,
                   "name": "main",
                   "target": {
                     "file": "src/comfy_preflight/__init__.py"
@@ -998,7 +1171,7 @@
                   "via": "_serve_mcp"
                 },
                 {
-                  "line": 84,
+                  "line": 91,
                   "name": "from_api_dict",
                   "target": {
                     "file": "src/comfy_preflight/graph.py"
@@ -1006,7 +1179,7 @@
                   "via": "_load_graph"
                 },
                 {
-                  "line": 112,
+                  "line": 119,
                   "name": "from_dict",
                   "target": {
                     "file": "src/comfy_preflight/register.py"
@@ -1014,13 +1187,13 @@
                   "via": "_load_register"
                 },
                 {
-                  "line": 104,
+                  "line": 111,
                   "name": "partition",
                   "target": null,
                   "via": "_parse_consumer"
                 },
                 {
-                  "line": 135,
+                  "line": 142,
                   "name": "NodeSchema",
                   "target": {
                     "file": "src/comfy_preflight/checks/c1_link_topology.py"
@@ -1059,7 +1232,7 @@
                       }
                     }
                   ],
-                  "line": 337,
+                  "line": 344,
                   "name": "preflight",
                   "target": {
                     "file": "src/comfy_preflight/aggregate.py"
@@ -1075,7 +1248,7 @@
             {
               "calls": [
                 {
-                  "line": 325,
+                  "line": 332,
                   "name": "main",
                   "target": {
                     "file": "src/comfy_preflight/__init__.py"
@@ -1090,7 +1263,7 @@
             {
               "calls": [
                 {
-                  "line": 84,
+                  "line": 91,
                   "name": "from_api_dict",
                   "target": {
                     "file": "src/comfy_preflight/graph.py"
@@ -1098,7 +1271,7 @@
                   "via": "_load_graph"
                 },
                 {
-                  "line": 112,
+                  "line": 119,
                   "name": "from_dict",
                   "target": {
                     "file": "src/comfy_preflight/register.py"
@@ -1106,13 +1279,13 @@
                   "via": "_load_register"
                 },
                 {
-                  "line": 104,
+                  "line": 111,
                   "name": "partition",
                   "target": null,
                   "via": "_parse_consumer"
                 },
                 {
-                  "line": 135,
+                  "line": 142,
                   "name": "NodeSchema",
                   "target": {
                     "file": "src/comfy_preflight/checks/c1_link_topology.py"
@@ -1120,7 +1293,7 @@
                   "via": "_load_schema"
                 },
                 {
-                  "line": 337,
+                  "line": 344,
                   "name": "preflight",
                   "target": {
                     "file": "src/comfy_preflight/aggregate.py"
@@ -1146,130 +1319,135 @@
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 124
+              "line": 125
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 129
+              "line": 130
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 135
+              "line": 136
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 140
+              "line": 141
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 164
+              "line": 165
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 202
+              "line": 203
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 207
+              "line": 208
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 213
+              "line": 214
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 219
+              "line": 220
+            },
+            {
+              "in": "nearest",
+              "kind": "raise",
+              "line": 248
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 282
+              "line": 285
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 287
+              "line": 290
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 289
+              "line": 292
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 318
+              "line": 321
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 323
+              "line": 326
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 367
+              "line": 370
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 371
+              "line": 374
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 377
+              "line": 380
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 383
+              "line": 386
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 390
+              "line": 393
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 397
+              "line": 400
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 403
+              "line": 406
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 410
+              "line": 413
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 418
+              "line": 421
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 426
+              "line": 429
             },
             {
               "in": "index",
               "kind": "raise",
-              "line": 494
+              "line": 497
             }
           ],
-          "hash": "40bac521a5e1c40d4991f0941f9fb707685d44daa6cbe503ddbdb9543898925b",
+          "hash": "a98431a6788b240f76ee372a6eb6a8d8b31441b9769fb65d45c8929a4ffa67ba",
           "path": "src/comfy_preflight/envelope.py"
         },
         {
@@ -1323,49 +1501,69 @@
             {
               "in": "_server_class",
               "kind": "except",
-              "line": 80
+              "line": 108
             },
             {
               "in": "_server_class",
               "kind": "raise",
-              "line": 81
+              "line": 109
             },
             {
               "in": "run_preflight",
               "kind": "raise",
-              "line": 114
+              "line": 143
             },
             {
               "in": "run_preflight",
               "kind": "raise",
-              "line": 123
+              "line": 148
+            },
+            {
+              "in": "run_preflight",
+              "kind": "raise",
+              "line": 154
+            },
+            {
+              "in": "run_preflight",
+              "kind": "raise",
+              "line": 157
+            },
+            {
+              "in": "run_preflight",
+              "kind": "raise",
+              "line": 168
+            },
+            {
+              "in": "run_preflight",
+              "kind": "raise",
+              "line": 174
             },
             {
               "in": "run_preflight",
               "kind": "except",
-              "line": 142
+              "line": 186
             },
             {
               "in": "_parse_graph",
               "kind": "except",
-              "line": 155
+              "line": 199
             },
             {
               "in": "_parse_graph",
               "kind": "raise",
-              "line": 156
+              "line": 200
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 185
+              "line": 235
             },
             {
               "kind": "raise",
-              "line": 195
+              "line": 245
             }
           ],
-          "hash": "249d5076ac304b5b27571ff905866bc04af46e28f9b18b43cb4dfc1e729d2f1d",
+          "hash": "2c970d43826b6c850b2e0bc303a70649ae5c1d95dc696611aae73b38a84e6638",
           "importsFiles": [
             "src/comfy_preflight/__init__.py",
             "src/comfy_preflight/aggregate.py",
@@ -1381,27 +1579,22 @@
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 74
+              "line": 75
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 79
+              "line": 85
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 86
+              "line": 92
             },
             {
               "in": "from_dict",
               "kind": "raise",
-              "line": 109
-            },
-            {
-              "in": "from_dict",
-              "kind": "raise",
-              "line": 114
+              "line": 115
             },
             {
               "in": "from_dict",
@@ -1414,22 +1607,42 @@
               "line": 126
             },
             {
+              "in": "from_dict",
+              "kind": "raise",
+              "line": 132
+            },
+            {
               "in": "_cards",
               "kind": "raise",
-              "line": 131
+              "line": 137
             },
             {
               "in": "from_dict",
               "kind": "raise",
-              "line": 136
+              "line": 144
+            },
+            {
+              "in": "from_dict",
+              "kind": "except",
+              "line": 147
             },
             {
               "in": "from_dict",
               "kind": "raise",
-              "line": 139
+              "line": 148
+            },
+            {
+              "in": "from_dict",
+              "kind": "raise",
+              "line": 150
+            },
+            {
+              "in": "from_dict",
+              "kind": "raise",
+              "line": 153
             }
           ],
-          "hash": "95d45df94aa2059b94301f168128648945a86a7c672dd4645666fcbbf05a1268",
+          "hash": "95acbc285963eae04f75c4baf95d063740cfe8b38cbe944932190bd366cd5e9b",
           "path": "src/comfy_preflight/register.py"
         },
         {
@@ -1481,7 +1694,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 12,
+      "testedBy": 13,
       "unresolvedSites": 0
     },
     {
@@ -2167,6 +2380,47 @@
         },
         {
           "exports": [
+            "test_fuzz_deterministic_mutations",
+            "test_fuzz_seed_corpus",
+            "test_mcp_and_cli_reject_non_utf8_and_malformed_types_cleanly",
+            "test_nan_and_huge_int_do_not_crash_check_8_or_ladder",
+            "test_oversized_input_is_ignored_cleanly",
+            "test_register_rejects_boolean_non_finite_and_overflow_weights",
+            "test_unicode_superscript_node_ids_do_not_crash_check_4"
+          ],
+          "hash": "abe5165fd1b719e0ccb97e101599e6105d6d23f0ceac7e0b75964161fe024188",
+          "importOrder": [
+            "src/comfy_preflight/__init__.py",
+            "src/comfy_preflight/cli.py",
+            "src/comfy_preflight/mcp_server.py",
+            "src/comfy_preflight/checks/c2_register.py",
+            "src/comfy_preflight/checks/c4_saved_is_submitted.py",
+            "src/comfy_preflight/checks/c8_envelope.py",
+            "src/comfy_preflight/envelope.py",
+            "src/comfy_preflight/errors.py",
+            "src/comfy_preflight/graph.py",
+            "src/comfy_preflight/register.py",
+            "fuzz/fuzz_comfy_preflight.py"
+          ],
+          "importsFiles": [
+            "fuzz/fuzz_comfy_preflight.py",
+            "src/comfy_preflight/__init__.py",
+            "src/comfy_preflight/checks/c2_register.py",
+            "src/comfy_preflight/checks/c4_saved_is_submitted.py",
+            "src/comfy_preflight/checks/c8_envelope.py",
+            "src/comfy_preflight/cli.py",
+            "src/comfy_preflight/envelope.py",
+            "src/comfy_preflight/errors.py",
+            "src/comfy_preflight/graph.py",
+            "src/comfy_preflight/mcp_server.py",
+            "src/comfy_preflight/register.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_a_halt_is_a_successful_call_not_a_tool_error",
             "test_a_halt_returns_the_same_report_the_library_raises",
             "test_a_register_with_an_unknown_key_is_rejected",
@@ -2180,15 +2434,17 @@
             "test_nothing_imports_mcp_at_module_load",
             "test_the_0_92_denoise_is_reported_through_the_transport",
             "test_the_declared_mcp_bound_matches_the_api_this_was_built_against",
+            "test_the_preflight_tool_is_annotated_as_the_pure_read_it_is",
             "test_the_saved_graph_reaches_check_4_through_the_transport",
             "test_the_schema_reaches_check_1_through_the_transport",
             "test_the_server_registers_one_tool_with_a_derived_schema",
             "test_the_tool_body_imports_no_mcp_so_it_is_testable_without_the_sdk",
             "test_the_tool_description_says_it_is_not_the_production_gate",
             "test_the_tool_returns_exactly_what_the_library_returns",
-            "test_the_tool_schema_exposes_no_skip_shaped_argument"
+            "test_the_tool_schema_exposes_no_skip_shaped_argument",
+            "test_tools_list_emits_all_four_boolean_hints_on_every_registered_tool"
           ],
-          "hash": "e9f93b1b69249c25fa8c7cc9972686cfddbc84780f92647e85bf483e468c69b9",
+          "hash": "e9f07e4284aad41bc585eed07c0bc590f9ff9d8f2328de5af7881e97004b0146",
           "importOrder": [
             "tests/conftest.py",
             "src/comfy_preflight/__init__.py",
@@ -2365,28 +2621,49 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Install"
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "uv"
+          ],
+          "step": "Lint (ruff)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
           ],
           "step": "Verify (suite x3 modes, build, clean-venv smoke)"
         },
         {
           "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Strict warnings check (pytest -W error)"
+        },
+        {
+          "dir": "",
           "job": "audit",
           "programs": [
-            "cat",
-            "echo",
-            "pip-audit",
-            "python"
+            "uv"
           ],
-          "step": "pip-audit (declared dependencies + every extra)"
+          "step": "Sync frozen dependencies"
+        },
+        {
+          "dir": "",
+          "job": "audit",
+          "programs": [
+            "uv"
+          ],
+          "step": "pip-audit (locked dependencies + every extra against OSV)"
         }
       ],
       "elsewhere": [],
@@ -2408,21 +2685,6 @@
             }
           ],
           "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
             {
               "ranges": [
                 {
@@ -2466,29 +2728,11 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            }
           ]
         }
       ],
       "landings": [],
-      "mentions": [
-        {
-          "job": "audit",
-          "path": "pyproject.toml"
-        }
-      ],
+      "mentions": [],
       "name": "CI",
       "permissions": [
         "contents:read",
@@ -2509,7 +2753,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 14
+          "files": 15
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "enters": {
+            "file": "fuzz/fuzz_comfy_preflight.py",
+            "from": "tests/test_fuzz_corpus.py"
+          },
+          "files": 1
         }
       ],
       "readers": [],
@@ -2527,7 +2780,7 @@
           "matched": true,
           "path": "tests/",
           "runKind": "executes",
-          "via": "verify.py → pytest pyproject.toml"
+          "via": "pytest pyproject.toml"
         },
         {
           "job": "test",
@@ -2551,13 +2804,20 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 14,
+          "files": 15,
           "job": "test",
           "runner": "pytest",
           "step": "Verify (suite x3 modes, build, clean-venv smoke)",
           "through": [
             "verify.py"
           ]
+        },
+        {
+          "config": "pyproject.toml",
+          "files": 15,
+          "job": "test",
+          "runner": "pytest",
+          "step": "Strict warnings check (pytest -W error)"
         }
       ],
       "triggers": [
@@ -2567,12 +2827,14 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
             "tests/**",
+            "uv.lock",
             "verify.py"
           ]
         },
@@ -2582,12 +2844,14 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
             "tests/**",
+            "uv.lock",
             "verify.py"
           ]
         },
@@ -2595,12 +2859,48 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "audit",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Sync frozen dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Verify (suite x3 modes, build, clean-venv smoke)",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        }
+      ],
+      "unresolvedExpressions": [
+        {
+          "adds": "words",
+          "job": "test",
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})"
+        }
+      ],
       "uses": [
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -2754,15 +3054,15 @@
           "dir": "",
           "job": "binaries",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Install the package with the mcp extra, and PyInstaller"
+          "step": "Sync locked package with mcp extra and PyInstaller"
         },
         {
           "dir": "",
           "job": "binaries",
           "programs": [
-            "pyinstaller"
+            "uv"
           ],
           "step": "Build the single-file binary"
         },
@@ -2782,12 +3082,13 @@
           "programs": [
             "1",
             "2",
-            "cd",
             "chmod",
             "cp",
             "echo",
-            "mkdir",
-            "python"
+            "mktemp",
+            "popd",
+            "pushd",
+            "uv"
           ],
           "step": "Smoke-test the binary before it can ever reach a user"
         },
@@ -2795,9 +3096,25 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "sed"
+          ],
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "uv"
+          ],
+          "step": "Sync frozen dependencies"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
             "echo",
             "node",
-            "python"
+            "uv"
           ],
           "step": "Verify tag matches every declared version"
         },
@@ -2815,9 +3132,36 @@
           "dir": "",
           "job": "release",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Verify"
+          "step": "Lint and verify"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "rm",
+            "uv"
+          ],
+          "step": "Build distributions with uv"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "cp",
+            "ls",
+            "mkdir"
+          ],
+          "step": "Stage release assets for provenance and signing"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "cosign"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
         },
         {
           "dir": "",
@@ -2827,19 +3171,7 @@
             "echo",
             "gh"
           ],
-          "step": "Cut the GitHub Release with binaries + dists"
-        },
-        {
-          "dir": "",
-          "job": "release",
-          "programs": [
-            "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
-          ],
-          "step": "Install npm >=11.5 in a sandbox for OIDC"
+          "step": "Stage draft GitHub Release with signed binaries + dists"
         },
         {
           "dir": "",
@@ -2853,9 +3185,20 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "1",
+            "echo",
+            "node",
             "npm"
           ],
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Publish immutable GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -2884,19 +3227,6 @@
                 "os": "win32"
               }
             }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            }
           ]
         },
         {
@@ -2918,24 +3248,13 @@
             {
               "ranges": [
                 {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            },
-            {
-              "ranges": [
-                {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
             }
           ]
         }
@@ -2961,6 +3280,8 @@
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
@@ -2979,7 +3300,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 14
+          "files": 15
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "enters": {
+            "file": "fuzz/fuzz_comfy_preflight.py",
+            "from": "tests/test_fuzz_corpus.py"
+          },
+          "files": 1
         }
       ],
       "readers": [],
@@ -2989,7 +3319,7 @@
           "job": "release",
           "path": "src/",
           "runKind": "checks",
-          "via": "verify.py → build pyproject.toml"
+          "via": "build pyproject.toml"
         },
         {
           "built": true,
@@ -3048,10 +3378,10 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 14,
+          "files": 15,
           "job": "release",
           "runner": "pytest",
-          "step": "Verify",
+          "step": "Lint and verify",
           "through": [
             "verify.py"
           ]
@@ -3068,15 +3398,115 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "binaries",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Sync locked package with mcp extra and PyInstaller",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "release",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Lint and verify",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "release",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Sync frozen dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
-        "pypa/gh-action-pypi-publish"
+        "astral-sh/setup-uv",
+        "pypa/gh-action-pypi-publish",
+        "sigstore/cosign-installer"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 19 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -3165,9 +3595,20 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
       "from": "root",
       "kind": "spawns",
       "to": "tests"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
     },
     {
       "from": "tests",
@@ -3178,8 +3619,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cb1bced5f55210c802dc128294a473747de95da5",
-    "tracked": 154
+    "commit": "ccb29784bf17a41ce120836dcb4346a787c834f4",
+    "tracked": 160
   },
   "landings": [
     {
@@ -3279,10 +3720,6 @@
     },
     {
       "readers": [
-        {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        },
         {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
@@ -3507,7 +3944,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "name": "site",
@@ -3592,11 +4029,11 @@
       "name": "@mcptoolshop/comfy-preflight",
       "purl": "pkg:npm/%40mcptoolshop/comfy-preflight",
       "repository": "https://github.com/mcp-tool-shop-org/comfy-preflight",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 85,
+  "testFiles": 86,
   "unassigned": []
 }

@@ -51,7 +51,6 @@ from comfy_preflight.checks.c1_link_topology import NodeSchema
 from comfy_preflight.errors import Defect, PreflightHalt, Verdict
 from comfy_preflight.graph import Graph
 from comfy_preflight.register import AdapterRegister
-from comfy_preflight.registry import NOT_REGISTERED
 
 EXIT_OK = 0
 EXIT_HALT = 1
@@ -69,11 +68,19 @@ class UsageError(Exception):
 
 
 def _read_json(path: str, what: str) -> Any:
-    file = pathlib.Path(path)
-    if not file.exists():
+    try:
+        file = pathlib.Path(path)
+        exists = file.exists()
+    except (OSError, ValueError) as exc:
+        raise UsageError(f"{what} path is invalid ({path!r}): {exc}") from exc
+    if not exists:
         raise UsageError(f"{what} not found: {path}")
     try:
-        return json.loads(file.read_text(encoding="utf-8"))
+        text = file.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise UsageError(f"{what} could not be read as UTF-8 text ({path}): {exc}") from exc
+    try:
+        return json.loads(text)
     except json.JSONDecodeError as exc:
         raise UsageError(f"{what} is not valid JSON ({path}): {exc}") from exc
 

@@ -33,6 +33,7 @@ fires on every correct build.
 from __future__ import annotations
 
 import dataclasses
+import math
 
 from comfy_preflight.errors import Defect, PreflightHalt, Verdict
 from comfy_preflight.graph import Graph, Node
@@ -101,7 +102,10 @@ def _weight_of(node: Node) -> float | None:
     for name in WEIGHT_INPUT_NAMES:
         value = node.inputs.get(name)
         if isinstance(value, (int, float)) and not isinstance(value, bool):
-            return float(value)
+            try:
+                return float(value)
+            except OverflowError:
+                return math.copysign(math.inf, value)
     return None
 
 
@@ -229,7 +233,10 @@ def check_register_scan(
                             node_id=node.node_id,
                         )
                     )
-                elif register.weight is not None and abs(actual_weight - register.weight) > 1e-9:
+                elif register.weight is not None and (
+                    not math.isfinite(actual_weight)
+                    or abs(actual_weight - register.weight) > 1e-9
+                ):
                     defects.append(
                         Defect(
                             code="ADAPTER_WEIGHT_MISMATCH",
