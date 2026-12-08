@@ -16,6 +16,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/comfy-preflight)](https://m8ven.ai/mcp/mcp-tool-shop-org/comfy-preflight?s=readme)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/comfy-preflight/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/comfy-preflight)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17745/badge)](https://www.bestpractices.dev/projects/17745)
 
 <p align="center">
   <strong>A gate that runs on a ComfyUI workflow graph in the seconds before it is submitted,</strong><br>
