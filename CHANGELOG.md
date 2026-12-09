@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this pr
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-08
+
+### Security & CI
+- Added OpenSSF Scorecard workflow and Wave 8 supply-chain hardening: SHA-pinned GitHub Actions, frozen `uv.lock` dependency sync, Dependabot configuration, SLSA build provenance attestation, Cosign keyless artifact signing, immutable draft-then-seal GitHub Release flow, and Codecov OIDC split-job upload ([#16](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/16), [#17](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/17)).
+- Added Atheris fuzzing harness (`fuzz/fuzz_comfy_preflight.py`) and regression corpus tests (`tests/test_fuzz_corpus.py`), plus stricter input/path validation across CLI, MCP server, checks, envelope, and register modules ([#17](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/17)).
+- Added `CONTRIBUTING.md`, updated `SECURITY.md`, and added OpenSSF Best Practices passing badge to `README.md` ([#17](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/17), [#18](https://github.com/mcp-tool-shop-org/comfy-preflight/pull/18)).
+
 ## [1.1.1] - 2026-12-06
 
 ### Fixed
