@@ -23,8 +23,8 @@ process.env.MCPTOOLSHOP_LAUNCH_CONFIG = JSON.stringify({
   toolName: "comfy-preflight",
   owner: "mcp-tool-shop-org",
   repo: "comfy-preflight",
-  version: "1.1.1",
-  tag: "v1.1.1",
+  version: "1.1.2",
+  tag: "v1.1.2",
 });
 
 require("@mcptoolshop/npm-launcher/bin/mcptoolshop-launch.js");
