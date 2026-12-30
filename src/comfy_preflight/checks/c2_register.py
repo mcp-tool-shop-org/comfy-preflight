@@ -139,6 +139,16 @@ def check_register_scan(
     evaluated.append("loader_nodes")
 
     for node in suspected_loaders:
+        if register.declared:
+            defects.append(
+                Defect(
+                    code="UNVERIFIED_ADAPTER_LOADER",
+                    message=f"{node.class_type!r} is not an approved adapter loader class",
+                    hint="verify the loader contract before adding its class to loader_classes",
+                    node_id=node.node_id,
+                )
+            )
+            continue
         notes.append(
             f"node {node.node_id} class '{node.class_type}' is not a declared loader class "
             f"but names itself one; treated as a loader"
@@ -162,13 +172,13 @@ def check_register_scan(
 
     if register.declared:
         # ---- DIRECTION 1: an adapter IS declared. The failure is silent inertness. ----
-        if not all_loaders:
+        if not declared_loaders:
             defects.append(
                 Defect(
                     code="ADAPTER_DECLARED_BUT_NO_LOADER",
                     message=(
                         f"the register declares card {register.card!r} at weight "
-                        f"{register.weight}, but the graph contains no adapter loader node. "
+                        f"{register.weight}, but the graph contains no approved adapter loader node. "
                         "The run would complete, spend credits, and produce base-model output "
                         "while every log line says the adapter was requested."
                     ),
@@ -180,7 +190,7 @@ def check_register_scan(
                 )
             )
         else:
-            for node in all_loaders:
+            for node in declared_loaders:
                 actual_card = _card_of(node)
                 if actual_card is None:
                     defects.append(
@@ -313,7 +323,8 @@ def check_register_scan(
                 evaluated.append("consumer_link")
                 source = graph.get(link.source_id)
                 source_class = source.class_type if source else "<absent>"
-                loader_ids = {n.node_id for n in all_loaders}
+                eligible = declared_loaders if register.declared else all_loaders
+                loader_ids = {n.node_id for n in eligible}
                 if register.declared:
                     if link.source_id not in loader_ids:
                         defects.append(

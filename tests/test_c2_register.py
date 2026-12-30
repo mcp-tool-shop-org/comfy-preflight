@@ -350,9 +350,7 @@ def test_whole_corpus_splits_cleanly_under_the_right_register():
     with_loader, without_loader = [], []
     for name in all_graph_names():
         graph = load_graph(name)
-        has_loader = any(
-            n.class_type == "LoraLoaderModelOnly" for n in graph.nodes.values()
-        )
+        has_loader = any(n.class_type == "LoraLoaderModelOnly" for n in graph.nodes.values())
         register = DECLARED if has_loader else NOT_DECLARED
         result = check_register_scan(graph, register, consumer_input=CONSUMER)
         if result.verdict is not Verdict.PASS:
@@ -393,3 +391,40 @@ def test_check_has_no_skip_parameter():
     params = set(inspect.signature(check_register_scan).parameters)
     forbidden = {"skip", "force", "ignore", "warn_only", "soft", "disable", "enabled"}
     assert not (params & forbidden), f"check exposes a skip-shaped parameter: {params & forbidden}"
+
+
+@pytest.mark.parametrize("mixed", [True, False])
+def test_unverified_loader_cannot_satisfy_declared_register(mixed):
+    def change(raw):
+        if mixed:
+            raw["55"] = dict(raw["5"])
+        raw["5"]["class_type"] = "SomeVendorLoraLoaderXL"
+
+    graph = mutate(ADAPTER_17, change)
+    with pytest.raises(PreflightHalt) as exc:
+        check_register_scan(graph, DECLARED, consumer_input=CONSUMER)
+    codes = {d.code for d in exc.value.defects}
+    assert "UNVERIFIED_ADAPTER_LOADER" in codes
+    assert "CONSUMER_BYPASSES_DECLARED_ADAPTER" in codes
+    assert ("ADAPTER_DECLARED_BUT_NO_LOADER" in codes) is (not mixed)
+
+    from dataclasses import replace
+
+    approved = replace(
+        DECLARED, loader_classes=DECLARED.loader_classes | {"SomeVendorLoraLoaderXL"}
+    )
+    assert check_register_scan(graph, approved, consumer_input=CONSUMER).verdict == Verdict.PASS
+
+
+def test_missing_weight_and_unverified_base_source():
+    graph = mutate(ADAPTER_17, lambda raw: raw["5"]["inputs"].pop("strength_model"))
+    with pytest.raises(PreflightHalt) as exc:
+        check_register_scan(graph, DECLARED, consumer_input=CONSUMER)
+    assert "LOADER_WITHOUT_WEIGHT" in {d.code for d in exc.value.defects}
+
+    def change(raw):
+        raw["1"]["class_type"] = "UnregisteredBase"
+
+    with pytest.raises(PreflightHalt) as exc:
+        check_register_scan(mutate(NO_ADAPTER_16, change), NOT_DECLARED, consumer_input=CONSUMER)
+    assert "CONSUMER_NOT_ON_BASE_MODEL" in {d.code for d in exc.value.defects}
