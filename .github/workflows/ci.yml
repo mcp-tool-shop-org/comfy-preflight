@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
     paths:
       - "pyproject.toml"
       - "uv.lock"
@@ -17,27 +18,14 @@ on:
       - "site/**"
       # Codecov reads its status and comment settings from this file.
       - "codecov.yml"
+  # No paths filter on pull requests: docs/metadata PRs must still report required checks.
   pull_request:
-    paths:
-      - "pyproject.toml"
-      - "uv.lock"
-      - "package.json"
-      - "package-lock.json"
-      - "bin/**"
-      - "src/**"
-      - "tests/**"
-      - "fuzz/**"
-      - "verify.py"
-      - ".github/workflows/**"
-      - "atlas/**"
-      - "site/**"
-      # Codecov reads its status and comment settings from this file.
-      - "codecov.yml"
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
