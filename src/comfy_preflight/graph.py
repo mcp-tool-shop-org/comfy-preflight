@@ -69,6 +69,8 @@ class Graph:
 
     def __init__(self, nodes: dict[str, Node]) -> None:
         self._nodes = nodes
+        self._nodes_by_class: dict[str, tuple[tuple[int, Node], ...]] | None = None
+        self._consumers_by_source: dict[str, tuple[Link, ...]] | None = None
 
     @classmethod
     def from_api_dict(cls, data: Any) -> Graph:
@@ -170,10 +172,34 @@ class Graph:
             for name, value in node.literals():
                 yield node.node_id, name, value
 
+    def _get_nodes_by_class(self) -> dict[str, tuple[tuple[int, Node], ...]]:
+        if self._nodes_by_class is None:
+            grouped: dict[str, list[tuple[int, Node]]] = {}
+            for idx, node in enumerate(self._nodes.values()):
+                grouped.setdefault(node.class_type, []).append((idx, node))
+            self._nodes_by_class = {cls: tuple(items) for cls, items in grouped.items()}
+        return self._nodes_by_class
+
+    def _get_consumers_by_source(self) -> dict[str, tuple[Link, ...]]:
+        if self._consumers_by_source is None:
+            grouped: dict[str, list[Link]] = {}
+            for link in self.links():
+                grouped.setdefault(link.source_id, []).append(link)
+            self._consumers_by_source = {src: tuple(items) for src, items in grouped.items()}
+        return self._consumers_by_source
+
     def nodes_of_class(self, *class_types: str) -> list[Node]:
-        wanted = set(class_types)
-        return [n for n in self._nodes.values() if n.class_type in wanted]
+        if not class_types:
+            return []
+        index = self._get_nodes_by_class()
+        if len(class_types) == 1:
+            return [node for _, node in index.get(class_types[0], ())]
+        matches: list[tuple[int, Node]] = []
+        for class_type in dict.fromkeys(class_types):
+            matches.extend(index.get(class_type, ()))
+        matches.sort(key=lambda item: item[0])
+        return [node for _, node in matches]
 
     def consumers_of(self, node_id: str) -> list[Link]:
         """Every link reading from `node_id`."""
-        return [ln for ln in self.links() if ln.source_id == str(node_id)]
+        return list(self._get_consumers_by_source().get(str(node_id), ()))

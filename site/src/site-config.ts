@@ -1,15 +1,16 @@
-import type { SiteConfig } from '@mcptoolshop/site-theme';
+import type { DefaultSiteConfig } from '@mcptoolshop/site-theme';
 
 const DESCRIPTION =
   'A gate that runs on a ComfyUI workflow graph in the seconds before it is submitted, and halts a submission that would spend credits producing a known-wrong result.';
 
-export const config: SiteConfig = {
+export const config: DefaultSiteConfig = {
   title: 'comfy-preflight',
   description: DESCRIPTION,
   logoBadge: 'CP',
   brandName: 'comfy-preflight',
   repoUrl: 'https://github.com/mcp-tool-shop-org/comfy-preflight',
-  npmUrl: 'https://www.npmjs.com/package/@mcptoolshop/comfy-preflight',
+  packageUrl: 'https://www.npmjs.com/package/@mcptoolshop/comfy-preflight',
+  packageLabel: 'npm',
   footerText:
     'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',
 

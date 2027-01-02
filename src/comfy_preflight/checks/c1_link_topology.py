@@ -30,7 +30,7 @@ from __future__ import annotations
 import dataclasses
 
 from comfy_preflight.errors import Defect, PreflightHalt, Verdict
-from comfy_preflight.graph import Graph
+from comfy_preflight.graph import Graph, Link
 
 CHECK_NAME = "check_1_link_topology"
 
@@ -122,7 +122,31 @@ def check_link_topology(
                 )
             )
 
-    # ---- clause 1c: an input the class does not declare ---------------------
+    # ---- clause 1c: negative output slot index ------------------------------
+    evaluated.append("negative_slot")
+    for link in links:
+        if link.source_slot < 0:
+            defects.append(
+                Defect(
+                    code="NEGATIVE_SLOT",
+                    message=(
+                        f"input reads negative slot {link.source_slot} of node "
+                        f"{link.source_id!r}; ComfyUI output slots are non-negative integers"
+                    ),
+                    hint=(
+                        "replace the negative output slot index with a valid non-negative slot "
+                        "(0 or greater)"
+                    ),
+                    node_id=link.node_id,
+                    input_name=link.input_name,
+                )
+            )
+
+    # ---- clause 1d: multi-node link cycles ----------------------------------
+    evaluated.append("link_cycle")
+    defects.extend(_find_cycle_defects(node_ids, links))
+
+    # ---- clause 1e: an input the class does not declare ---------------------
     unknown_classes: set[str] = set()
     if schema is None:
         declined.append(
@@ -178,3 +202,142 @@ def check_link_topology(
         classes_not_in_schema=tuple(sorted(unknown_classes)),
         notes=tuple(notes),
     )
+
+
+def _sort_key(node_id: str) -> tuple[int, int | str]:
+    return (0, int(node_id)) if (node_id.isascii() and node_id.isdigit()) else (1, node_id)
+
+
+def _find_cycle_defects(node_ids: set[str], links: list[Link]) -> list[Defect]:
+    """Detect multi-node directed cycles iteratively in O(V + E).
+
+    Direct self-links (`source_id == node_id`) are excluded because clause 1a already reports
+    them as `SELF_LINK` (one defect per cause).
+    """
+    outgoing: dict[str, list[tuple[str, str]]] = {}
+    reverse: dict[str, list[str]] = {}
+    out_degree: dict[str, int] = {nid: 0 for nid in node_ids}
+
+    for link in links:
+        if link.source_id == link.node_id or link.source_id not in node_ids:
+            continue
+        outgoing.setdefault(link.node_id, []).append((link.source_id, link.input_name))
+        reverse.setdefault(link.source_id, []).append(link.node_id)
+        out_degree[link.node_id] += 1
+
+    # Fast O(V + E) topological peel: acyclic graphs finish here with zero SCC work.
+    queue = [nid for nid, deg in out_degree.items() if deg == 0]
+    peeled: set[str] = set()
+    idx = 0
+    while idx < len(queue):
+        curr = queue[idx]
+        idx += 1
+        peeled.add(curr)
+        for dependent in reverse.get(curr, ()):
+            out_degree[dependent] -= 1
+            if out_degree[dependent] == 0:
+                queue.append(dependent)
+
+    remaining = node_ids - peeled
+    if not remaining:
+        return []
+
+    sccs = _iterative_tarjan_sccs(remaining, outgoing)
+    cyclic_sccs = [scc for scc in sccs if len(scc) >= 2]
+    cyclic_sccs.sort(key=lambda scc: _sort_key(min(scc, key=_sort_key)))
+
+    defects: list[Defect] = []
+    for scc in cyclic_sccs:
+        scc_set = set(scc)
+        start = min(scc, key=_sort_key)
+        path = [start]
+        path_pos = {start: 0}
+        path_edges: list[tuple[str, str]] = []
+        curr = start
+        while True:
+            candidates = [
+                (target, inp) for target, inp in outgoing.get(curr, ()) if target in scc_set
+            ]
+            candidates.sort(key=lambda item: (item[1], _sort_key(item[0])))
+            nxt, inp_name = candidates[0]
+            path_edges.append((curr, inp_name))
+            if nxt in path_pos:
+                cycle_start = path_pos[nxt]
+                cycle_nodes = path[cycle_start:] + [nxt]
+                first_node, first_input = path_edges[cycle_start]
+                defects.append(
+                    Defect(
+                        code="LINK_CYCLE",
+                        message=(
+                            f"cyclic link path detected: {' -> '.join(cycle_nodes)}; "
+                            "ComfyUI workflows must be acyclic"
+                        ),
+                        hint=(
+                            "break the cycle by repointing one of the cyclic inputs at an "
+                            "upstream producer that does not depend on this node"
+                        ),
+                        node_id=first_node,
+                        input_name=first_input,
+                    )
+                )
+                break
+            path_pos[nxt] = len(path)
+            path.append(nxt)
+            curr = nxt
+
+    return defects
+
+
+def _iterative_tarjan_sccs(
+    nodes: set[str], outgoing: dict[str, list[tuple[str, str]]]
+) -> list[list[str]]:
+    """Compute strongly connected components iteratively so deep graphs cannot hit RecursionError."""
+    index_counter = 0
+    indices: dict[str, int] = {}
+    lowlink: dict[str, int] = {}
+    on_stack: set[str] = set()
+    tarjan_stack: list[str] = []
+    sccs: list[list[str]] = []
+
+    for root in sorted(nodes, key=_sort_key):
+        if root in indices:
+            continue
+        indices[root] = lowlink[root] = index_counter
+        index_counter += 1
+        tarjan_stack.append(root)
+        on_stack.add(root)
+        neighbors = [target for target, _ in outgoing.get(root, ()) if target in nodes]
+        call_stack: list[tuple[str, list[str], int]] = [(root, neighbors, 0)]
+
+        while call_stack:
+            v, v_neighbors, next_idx = call_stack[-1]
+            if next_idx < len(v_neighbors):
+                call_stack[-1] = (v, v_neighbors, next_idx + 1)
+                w = v_neighbors[next_idx]
+                if w not in indices:
+                    indices[w] = lowlink[w] = index_counter
+                    index_counter += 1
+                    tarjan_stack.append(w)
+                    on_stack.add(w)
+                    w_neighbors = [t for t, _ in outgoing.get(w, ()) if t in nodes]
+                    call_stack.append((w, w_neighbors, 0))
+                elif w in on_stack:
+                    if indices[w] < lowlink[v]:
+                        lowlink[v] = indices[w]
+            else:
+                call_stack.pop()
+                if lowlink[v] == indices[v]:
+                    component: list[str] = []
+                    while True:
+                        member = tarjan_stack.pop()
+                        on_stack.remove(member)
+                        component.append(member)
+                        if member == v:
+                            break
+                    sccs.append(component)
+                if call_stack:
+                    parent = call_stack[-1][0]
+                    if lowlink[v] < lowlink[parent]:
+                        lowlink[parent] = lowlink[v]
+
+    return sccs

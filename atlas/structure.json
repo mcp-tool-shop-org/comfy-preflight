@@ -17,11 +17,11 @@
           "path": ".github/release-notes-v1.1.0.md"
         },
         {
-          "hash": "7c7636825446c5abfda9a96414330129b365ef23bba9a8ea2caf221a5f8c53f1",
+          "hash": "907803043dc8baacd5ccab7f12f796b3943bbf6368ec96315759620996cbecd4",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "55406ffc9a62e0508ecae619fe6d8d4b07de1f1bdcba4a7445e3e2e849ccfe92",
+          "hash": "94bc614d0735f7796c99777b465628f5fa2b77ce709f90d1cc683fa590330590",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -54,7 +54,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "dd27563ceb15214fe4b061118b1fcae858014f8921afcfae9f1a4df8109e8d78",
+          "hash": "83b70f663bafc21625ce7c356b59773009eee15229662b17125bb4c7a4ccad33",
           "importNames": [
             {
               "form": "require",
@@ -291,11 +291,11 @@
           "path": ".gitattributes"
         },
         {
-          "hash": "77597fc271c300e47cbe9ca854ad3746b5d0f75f57d9e85b65e0b97db0d5fb2a",
+          "hash": "d8af2e722856d6992a659e384dae0df4cd73db29e335dfae2ffc4bbcc346137f",
           "path": ".gitignore"
         },
         {
-          "hash": "5b2204a427ba2fb0aaf11bbd92fbc1d86709f0c1151e2035879af92cc8db8b7b",
+          "hash": "8489febb313439432d5d71fc10042ffb765a7c33878f79909a1d7a2cb85104a8",
           "path": "CHANGELOG.md"
         },
         {
@@ -327,7 +327,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "ca544ebaff3ad86a883ef8db4174dd7bfa90f94250f7f01cc6f7ef10ce979497",
+          "hash": "3e6a427d6da75f486629d0911a214e4ee4028a12f504c65b6ec8cb8581c4d3ca",
           "path": "README.md"
         },
         {
@@ -351,23 +351,23 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "59ca3f6a5be96b80fee73bebf2b778211208d17cd3fb82e2134608dff0729c76",
+          "hash": "519e72699bbbabe2369d329a937b07ae31819ffb73d6ac09435686f111c5267f",
           "path": "codecov.yml"
         },
         {
-          "hash": "3cec510464fd652548d625059e4779a921a70d29bc5726b146469f12bf3fff50",
+          "hash": "ef83fedd792858007edd81413235e177df1368e36b4ceb327015016991616eff",
           "path": "package-lock.json"
         },
         {
-          "hash": "5a80433b66b614af9902c7e54001406175d5a32f087e95b02bc835ec624dee71",
+          "hash": "fa3f84ef48b4d18f38bb826f98a2b8045f57aaf277154e3ad61782e570fd725d",
           "path": "package.json"
         },
         {
-          "hash": "072409751cfc412a11e79eb3247db9948d1a613d9192739f0e208d8d0f48f4d2",
+          "hash": "702f39bee57e77148fa666ca19b69dfbcd6c5d47f2008ccd6651cd5c809c6eaa",
           "path": "pyproject.toml"
         },
         {
-          "hash": "3d2c45168aa664b7444e2eddaacb64836830760dcc7a306398640fc45e2e5523",
+          "hash": "4cf115be739ce417fdf548491ecf49f85e56c385e5c308fc56953a163b97bc93",
           "path": "uv.lock"
         },
         {
@@ -381,14 +381,14 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 146
+              "line": 147
             },
             {
               "kind": "raise",
-              "line": 178
+              "line": 179
             }
           ],
-          "hash": "40c762b3458b5df5e6a78919f90149e8fab484110efd8cd105a6e4836496e0c0",
+          "hash": "90bfce2e8f8b86a46f216190dddea83aee7f4640c781da94f52e3ef14ed7720f",
           "path": "verify.py",
           "sequences": []
         }
@@ -412,7 +412,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "936312dcc3e577f09150a2ba6a8bf9d1fa87ba12420af8697826a3e0978a0b97",
+          "hash": "70320cbf9e43774058695f68923ad86bbd6f8638b917b16d2dacd8fb7da04aa9",
           "importNames": [
             {
               "form": "import",
@@ -468,11 +468,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
+          "hash": "42cced85fdad1b89b7d2a06c48613c56f9fbed7993d8412df92c17bafff2858b",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "ede5fe47605b55555e8d3ed7b2eb904e0c9b03a975348882ae0a870ef5b98bb7",
+          "hash": "962c89284b63b7588afd032ce87ac0b3560e09386b2d5eed4beddc20846e37d8",
           "path": "site/package.json"
         },
         {
@@ -506,6 +506,70 @@
         {
           "hash": "39e334f587a060d997d2f7147eb172e8adf4f4526b25c3f0ca927f3d50748c61",
           "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "e40cec6485276c79c6a9423dcf45a51d1e2274b6b5a307c9e75445c3d7eb585b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -565,7 +629,11 @@
           "path": "site/src/content/docs/handbook/the-checks.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "fc4b6213d414a9649901bf0f2e40b90ad89b14f1f8e95c5ac970094470286c75",
+          "path": "site/src/env.d.ts"
+        },
+        {
+          "hash": "3f2515cb5431e5df09ff5933bbb812faf68d6e0f7c94547c6fea634f4d8268e0",
           "importNames": [
             {
               "form": "import",
@@ -669,14 +737,14 @@
           "path": "site/src/pages/index.astro"
         },
         {
-          "hash": "9ce6bc6b47940fe1ffefa38bce493f91f01d53beda4f2bf98145d3dc899a4bc9",
+          "hash": "a9bdd893caf7bc1304f2b4c3b418832bd88a12d42939ccd7f938e2f78734fed6",
           "importNames": [
             {
               "form": "import",
               "line": 1,
               "names": [
                 {
-                  "name": "SiteConfig",
+                  "name": "DefaultSiteConfig",
                   "type": true
                 }
               ],
@@ -698,7 +766,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "cdb0845dea4e7835ceb5c750caa9358e03cb03132cd85c17931a9fb96299b94f",
+          "hash": "872d78187ee4566e3ce3a2759c89b33dfa2e7f13c3e43ef21109660a4b8524c5",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -727,7 +795,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "a032918bccfe77b8a96ae824a20da06053b5ee912891e1544d5ee3fc2f244597",
+          "hash": "a656679d3be1641c0ba11164dd2e81f39f804ce4b9ba869510bbe7a39e86154b",
           "importsFiles": [
             "src/comfy_preflight/aggregate.py",
             "src/comfy_preflight/errors.py"
@@ -833,10 +901,10 @@
             {
               "in": "check_link_topology",
               "kind": "raise",
-              "line": 170
+              "line": 194
             }
           ],
-          "hash": "cc24d3c281de279a9cc18cd748c35403ecef56972930b2b5b43ca2d04b717e39",
+          "hash": "529aa4abdcd51ea00d0725d4fdd0e93071e6e89c27a75397a7e3d25f3c64d701",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py"
@@ -858,12 +926,32 @@
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 208,
+                  "name": "isascii",
+                  "target": null,
+                  "via": "_sort_key"
+                },
+                {
+                  "line": 208,
+                  "name": "isdigit",
+                  "target": null,
+                  "via": "_sort_key"
+                },
+                {
+                  "line": 269,
+                  "name": "Defect",
+                  "target": {
+                    "file": "src/comfy_preflight/errors.py"
+                  },
+                  "via": "_find_cycle_defects"
+                },
+                {
+                  "line": 164,
                   "name": "declares",
                   "target": null
                 },
                 {
-                  "line": 147,
+                  "line": 171,
                   "name": "Defect",
                   "target": {
                     "file": "src/comfy_preflight/errors.py"
@@ -871,7 +959,7 @@
                 },
                 {
                   "branch": "defects",
-                  "line": 170,
+                  "line": 194,
                   "name": "PreflightHalt",
                   "target": {
                     "file": "src/comfy_preflight/errors.py"
@@ -882,6 +970,51 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "check_link_topology"
+            },
+            {
+              "calls": [
+                {
+                  "line": 208,
+                  "name": "isascii",
+                  "target": null
+                },
+                {
+                  "line": 208,
+                  "name": "isdigit",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_sort_key"
+            },
+            {
+              "calls": [
+                {
+                  "line": 208,
+                  "name": "isascii",
+                  "target": null,
+                  "via": "_sort_key"
+                },
+                {
+                  "line": 208,
+                  "name": "isdigit",
+                  "target": null,
+                  "via": "_sort_key"
+                },
+                {
+                  "line": 269,
+                  "name": "Defect",
+                  "target": {
+                    "file": "src/comfy_preflight/errors.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_find_cycle_defects"
             }
           ]
         },
@@ -898,10 +1031,10 @@
             {
               "in": "check_register_scan",
               "kind": "raise",
-              "line": 365
+              "line": 376
             }
           ],
-          "hash": "cc462752794ab0e74c2e11a16b1c497835400b8212212874f383644baac98126",
+          "hash": "edf427bf1c560b499ce4fb70de9f12c1a95630a55255d68a4762ca111dbc48bd",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py",
@@ -917,10 +1050,10 @@
             {
               "in": "check_saved_is_submitted",
               "kind": "raise",
-              "line": 173
+              "line": 198
             }
           ],
-          "hash": "05ac8c9ad4b95da9e6d5f46311c25a4bb7ceda1f98deae369951eed7fb6edcd2",
+          "hash": "296f77597a81e73a33cb39ad7476baff69a205309747444b89a44ebe977d24a5",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py"
@@ -936,10 +1069,10 @@
             {
               "in": "check_generator_legal_frame",
               "kind": "raise",
-              "line": 264
+              "line": 295
             }
           ],
-          "hash": "b8188a823a3535df232bd69fea92cc63001b60a5c3fcd22d127fc156afd3f67d",
+          "hash": "dbec9b5f79c6300f50a395c1a6ac36687a7a7559175e07ee94530bdc34a4403f",
           "importsFiles": [
             "src/comfy_preflight/errors.py",
             "src/comfy_preflight/graph.py"
@@ -958,7 +1091,7 @@
               "line": 106
             }
           ],
-          "hash": "d307701e4bcf5108372c7dc710e3a48db9bc87efcbb9e9aaf010a5db7c1a38e6",
+          "hash": "e475fa5b43f0a7f3c4601258322fa6f0ef6b392410cd25076303c255e4134e3c",
           "importsFiles": [
             "src/comfy_preflight/envelope.py",
             "src/comfy_preflight/errors.py",
@@ -1472,20 +1605,20 @@
             {
               "in": "from_api_dict",
               "kind": "raise",
-              "line": 88
+              "line": 90
             },
             {
               "in": "from_api_dict",
               "kind": "raise",
-              "line": 98
+              "line": 100
             },
             {
               "in": "from_api_dict",
               "kind": "raise",
-              "line": 139
+              "line": 141
             }
           ],
-          "hash": "2b71fd72c205bc8801ef636ac5a7296526f3c24d0cd89777eefdc4a76076a31c",
+          "hash": "93cf1bdbe4d1c11392c10985d48a7298b8c0cf1f73ccdcdc4fc1cde34b4626fd",
           "importsFiles": [
             "src/comfy_preflight/errors.py"
           ],
@@ -1682,19 +1815,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 5,
+          "reads": 6,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 5,
+      "outsideReads": 6,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -2108,15 +2241,17 @@
             "test_fires_when_consumer_bypasses_a_present_loader",
             "test_fires_when_loader_present_at_zero_weight_and_not_declared",
             "test_fires_when_loader_present_but_not_declared",
+            "test_missing_weight_and_unverified_base_source",
             "test_pass_when_adapter_declared_and_present",
             "test_pass_when_no_adapter_declared_and_none_present",
             "test_register_refuses_declared_with_zero_weight",
             "test_register_refuses_declared_without_a_card",
             "test_register_refuses_not_declared_carrying_a_weight",
             "test_the_corpus_carries_two_names_for_one_adapter",
+            "test_unverified_loader_cannot_satisfy_declared_register",
             "test_whole_corpus_splits_cleanly_under_the_right_register"
           ],
-          "hash": "1668181d59a0f290ad4019699f9890fef9738a8c590bb891ca245a39ff31ff65",
+          "hash": "4e46b7f33ac1c5126f9546658cdd72817adc9224797b646bd415358382db80f5",
           "importOrder": [
             "tests/conftest.py",
             "src/comfy_preflight/checks/c2_register.py",
@@ -2537,6 +2672,59 @@
           "path": "tests/test_registry.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_blocking_coverage_gate_configured",
+            "test_check_1_halts_on_negative_output_slot",
+            "test_check_1_halts_on_three_node_cycle_with_non_numeric_ids_and_tail",
+            "test_check_1_halts_on_two_node_cycle",
+            "test_check_1_handles_chorded_scc_and_parallel_links",
+            "test_check_1_handles_deep_acyclic_chain_without_recursion_error",
+            "test_check_1_reports_self_link_and_negative_slot_together",
+            "test_check_4_distinguishes_booleans_from_numbers",
+            "test_check_4_preserves_nested_int_float_equivalence",
+            "test_check_5_halts_on_non_integer_declared_width",
+            "test_check_5_halts_on_non_integer_input_dimensions",
+            "test_check_5_reports_invalid_and_illegal_dimensions_together",
+            "test_check_8_deduplicates_unlinked_band_across_multiple_loaders",
+            "test_check_8_returns_not_applicable_when_covered_bands_and_ladders_all_decline",
+            "test_check_8_returns_not_applicable_when_only_2509_entry_declines",
+            "test_check_8_scales_linearly_and_deduplicates_unlinked_entries_on_large_graph",
+            "test_ci_and_pages_workflows_harden_wrapper_binary_audit_and_site_validation",
+            "test_graph_indexed_accessors_preserve_order_and_handle_empty_query",
+            "test_starlight_docs_a11y_overrides_and_logo_alt"
+          ],
+          "hash": "33e4112f97e56fa51b0c4b6d0715b24951c9a84e9d4d0a8d1580aa7af6e4d3af",
+          "importOrder": [
+            "tests/conftest.py",
+            "src/comfy_preflight/checks/c1_link_topology.py",
+            "src/comfy_preflight/checks/c4_saved_is_submitted.py",
+            "src/comfy_preflight/checks/c5_frame.py",
+            "src/comfy_preflight/checks/c8_envelope.py",
+            "src/comfy_preflight/envelope.py",
+            "src/comfy_preflight/errors.py",
+            "src/comfy_preflight/graph.py"
+          ],
+          "importsFiles": [
+            "src/comfy_preflight/checks/c1_link_topology.py",
+            "src/comfy_preflight/checks/c4_saved_is_submitted.py",
+            "src/comfy_preflight/checks/c5_frame.py",
+            "src/comfy_preflight/checks/c8_envelope.py",
+            "src/comfy_preflight/envelope.py",
+            "src/comfy_preflight/errors.py",
+            "src/comfy_preflight/graph.py",
+            "tests/conftest.py"
+          ],
+          "names": [
+            "bin/comfy-preflight.js",
+            "site/astro.config.mjs",
+            "site/src/env.d.ts",
+            "verify.py"
+          ],
+          "path": "tests/test_wave_g7_p2_remediation.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -2607,7 +2795,7 @@
   ],
   "doors": [
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
@@ -2663,8 +2851,85 @@
           "programs": [
             "uv"
           ],
-          "step": "pip-audit (locked dependencies + every extra against OSV)"
+          "step": "pip-audit (locked dependencies + extras + binary group against OSV)"
+        },
+        {
+          "dir": "",
+          "job": "npm-wrapper",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install locked npm wrapper dependencies"
+        },
+        {
+          "dir": "",
+          "job": "npm-wrapper",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit npm wrapper dependencies"
+        },
+        {
+          "dir": "",
+          "job": "npm-wrapper",
+          "programs": [
+            "node"
+          ],
+          "step": "Syntax-check launcher script"
+        },
+        {
+          "dir": "",
+          "job": "npm-wrapper",
+          "programs": [
+            "npm"
+          ],
+          "step": "Verify npm tarball shape"
+        },
+        {
+          "dir": "",
+          "job": "site-changes",
+          "programs": [
+            "echo",
+            "git",
+            "grep"
+          ],
+          "step": "Check if site or site workflows changed"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Type-check site"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build site"
         }
+      ],
+      "conditional": [
+        "site-check"
       ],
       "elsewhere": [],
       "file": ".github/workflows/ci.yml",
@@ -2729,10 +2994,93 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "npm-wrapper",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "site-changes",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "site-check",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
         }
       ],
       "landings": [],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "site-changes",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "job": "site-changes",
+          "path": ".github/workflows/pages.yml"
+        }
+      ],
       "name": "CI",
       "permissions": [
         "contents:read",
@@ -2741,9 +3089,19 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "bin",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "root",
           "depth": 0,
           "files": 1
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 8
         },
         {
           "boundary": "src",
@@ -2753,7 +3111,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 15
+          "files": 16
         },
         {
           "boundary": "fuzz",
@@ -2767,6 +3125,26 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "npm-wrapper",
+          "path": "bin/comfy-preflight.js",
+          "runKind": "checks"
+        },
+        {
+          "job": "site-check",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "site-check",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
         {
           "directory": true,
           "job": "test",
@@ -2788,7 +3166,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 3,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2804,7 +3182,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 15,
+          "files": 16,
           "job": "test",
           "runner": "pytest",
           "step": "Verify (suite x3 modes, build, clean-venv smoke)",
@@ -2814,7 +3192,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 15,
+          "files": 16,
           "job": "test",
           "runner": "pytest",
           "step": "Strict warnings check (pytest -W error)"
@@ -2826,12 +3204,13 @@
           "paths": [
             ".github/workflows/**",
             "atlas/**",
+            "bin/**",
             "codecov.yml",
             "fuzz/**",
+            "package-lock.json",
+            "package.json",
             "pyproject.toml",
-            "site/astro.config.mjs",
-            "site/package-lock.json",
-            "site/package.json",
+            "site/**",
             "src/**",
             "tests/**",
             "uv.lock",
@@ -2843,12 +3222,13 @@
           "paths": [
             ".github/workflows/**",
             "atlas/**",
+            "bin/**",
             "codecov.yml",
             "fuzz/**",
+            "package-lock.json",
+            "package.json",
             "pyproject.toml",
-            "site/astro.config.mjs",
-            "site/package-lock.json",
-            "site/package.json",
+            "site/**",
             "src/**",
             "tests/**",
             "uv.lock",
@@ -2915,6 +3295,22 @@
             "npm"
           ],
           "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Type-check site"
         },
         {
           "dir": "site",
@@ -2990,7 +3386,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 8
         }
       ],
       "readers": [],
@@ -3300,7 +3696,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 15
+          "files": 16
         },
         {
           "boundary": "fuzz",
@@ -3378,7 +3774,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 15,
+          "files": 16,
           "job": "release",
           "runner": "pytest",
           "step": "Lint and verify",
@@ -3619,8 +4015,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ccb29784bf17a41ce120836dcb4346a787c834f4",
-    "tracked": 160
+    "commit": "e549b209516ca0322109c9e1e44b543a7308394b",
+    "tracked": 164
   },
   "landings": [
     {
@@ -3633,6 +4029,44 @@
         }
       ],
       "target": ".gitattributes",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/ci.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/pages.yml",
       "writers": []
     },
     {
@@ -3699,6 +4133,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "codecov.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
         },
@@ -3755,6 +4201,66 @@
     {
       "readers": [
         {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/MarkdownContent.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/Search.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -3772,6 +4278,30 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/env.d.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     },
     {
@@ -3936,6 +4466,18 @@
       ],
       "target": "tests/test_no_assert_in_library.py",
       "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g7_p2_remediation.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "verify.py",
+      "writers": []
     }
   ],
   "manifests": [
@@ -3944,14 +4486,14 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "name": "site",
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site-check, step Install site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -3983,8 +4525,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4003,8 +4545,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.4.13",
+      "range": "^7.4.14",
+      "version": "7.5.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4015,6 +4557,26 @@
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
       "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/check",
+      "purl": "pkg:npm/%40astrojs/check",
+      "range": "^0.9.4",
+      "version": "0.9.12",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.8.3",
+      "version": "5.9.3",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -4029,11 +4591,11 @@
       "name": "@mcptoolshop/comfy-preflight",
       "purl": "pkg:npm/%40mcptoolshop/comfy-preflight",
       "repository": "https://github.com/mcp-tool-shop-org/comfy-preflight",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 86,
+  "testFiles": 87,
   "unassigned": []
 }
