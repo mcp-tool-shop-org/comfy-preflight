@@ -52,6 +52,7 @@ see beside check 8's, instead of as prose in a field that merges into a green ve
 from __future__ import annotations
 
 import dataclasses
+from typing import Any
 
 from comfy_preflight.errors import Defect, PreflightHalt, Verdict
 from comfy_preflight.graph import Graph
@@ -110,7 +111,7 @@ class CheckResult:
 
 
 def declared_dimensions(graph: Graph) -> list[tuple[str, str, int]]:
-    """Every literal frame dimension the graph declares, as (node_id, input_name, value)."""
+    """Every literal integer frame dimension the graph declares, as (node_id, input_name, value)."""
     found: list[tuple[str, str, int]] = []
     for node_id, input_name, value in graph.literals():
         if input_name in DIMENSION_INPUT_NAMES and isinstance(value, int) and not isinstance(
@@ -118,6 +119,15 @@ def declared_dimensions(graph: Graph) -> list[tuple[str, str, int]]:
         ):
             found.append((node_id, input_name, value))
     return found
+
+
+def _raw_declared_dimensions(graph: Graph) -> list[tuple[str, str, Any]]:
+    """Every literal on a dimension input, including invalid types so Check 5 cannot skip them."""
+    return [
+        (node_id, input_name, value)
+        for node_id, input_name, value in graph.literals()
+        if input_name in DIMENSION_INPUT_NAMES
+    ]
 
 
 def check_generator_legal_frame(
@@ -161,20 +171,22 @@ def check_generator_legal_frame(
             family=family,
         )
 
-    declared = declared_dimensions(graph)
+    raw_declared = _raw_declared_dimensions(graph)
 
     # Each subject is (label, value, node_id, input_name). The last two are None only on the
     # input-dimensions path, where the operand is the uploaded image and there is genuinely no
     # node to name — the one documented exception to "every finding names its node".
-    if declared:
+    if raw_declared:
         operand = "graph_literals"
-        subjects = [(f"node {nid}.{name}", value, nid, name) for nid, name, value in declared]
+        subjects: list[tuple[str, Any, str | None, str | None]] = [
+            (f"node {nid}.{name}", value, nid, name) for nid, name, value in raw_declared
+        ]
     elif input_dimensions is not None:
         operand = "input_dimensions"
         width, height = input_dimensions
         subjects = [
-            ("input width", int(width), None, None),
-            ("input height", int(height), None, None),
+            ("input width", width, None, None),
+            ("input height", height, None, None),
         ]
         notes.append(
             "the graph declares no dimension; the frame was taken from the input image's "
@@ -201,7 +213,26 @@ def check_generator_legal_frame(
         )
 
     evaluated.append("frame_divisibility")
+    checked_dims: list[tuple[str, int]] = []
     for label, value, node_id, input_name in subjects:
+        if isinstance(value, bool) or not isinstance(value, int):
+            defects.append(
+                Defect(
+                    code="FRAME_INVALID_DIMENSION",
+                    message=(
+                        f"{label} is {value!r} ({type(value).__name__}), not an integer "
+                        "pixel dimension"
+                    ),
+                    hint=(
+                        "a frame dimension must be a positive whole integer number of pixels "
+                        "(not a boolean, float, string, or null)"
+                    ),
+                    node_id=node_id,
+                    input_name=input_name,
+                )
+            )
+            continue
+        checked_dims.append((label, value))
         if value <= 0:
             defects.append(
                 Defect(
@@ -270,7 +301,7 @@ def check_generator_legal_frame(
         clauses_evaluated=tuple(evaluated),
         clauses_declined=tuple(declined),
         operand=operand,
-        dimensions_checked=tuple((label, value) for label, value, _, _ in subjects),
+        dimensions_checked=tuple(checked_dims),
         family=constraint.family,
         findings=tuple(findings),
         notes=tuple(notes),

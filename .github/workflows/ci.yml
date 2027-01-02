@@ -5,30 +5,32 @@ on:
     paths:
       - "pyproject.toml"
       - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
+      - "bin/**"
       - "src/**"
       - "tests/**"
       - "fuzz/**"
       - "verify.py"
       - ".github/workflows/**"
       - "atlas/**"
-      - "site/package.json"
-      - "site/package-lock.json"
-      - "site/astro.config.mjs"
+      - "site/**"
       # Codecov reads its status and comment settings from this file.
       - "codecov.yml"
   pull_request:
     paths:
       - "pyproject.toml"
       - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
+      - "bin/**"
       - "src/**"
       - "tests/**"
       - "fuzz/**"
       - "verify.py"
       - ".github/workflows/**"
       - "atlas/**"
-      - "site/package.json"
-      - "site/package-lock.json"
-      - "site/astro.config.mjs"
+      - "site/**"
       # Codecov reads its status and comment settings from this file.
       - "codecov.yml"
   workflow_dispatch:
@@ -37,13 +39,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -167,6 +170,8 @@ jobs:
     name: Dependency audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -179,12 +184,118 @@ jobs:
           enable-cache: true
 
       - name: Sync frozen dependencies
-        run: uv sync --frozen --all-extras --dev
+        run: uv sync --frozen --all-extras --all-groups
 
-      # Export the locked dependency tree without the editable local project so
+      # Export the full locked dependency tree (every extra + every group including
+      # the `binary` PyInstaller toolchain) without the editable local project so
       # `pip-audit --strict -s osv --disable-pip` audits every locked package
       # without `--skip-editable` conflicting with `--strict`.
-      - name: pip-audit (locked dependencies + every extra against OSV)
+      - name: pip-audit (locked dependencies + extras + binary group against OSV)
         run: |
-          uv export -q --frozen --all-extras --no-emit-project -o /tmp/locked-requirements.txt
+          uv export -q --frozen --all-extras --all-groups --no-emit-project -o /tmp/locked-requirements.txt
           uv run --frozen pip-audit --strict -s osv --disable-pip -r /tmp/locked-requirements.txt --progress-spinner off
+
+  npm-wrapper:
+    name: npm wrapper check & audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked npm wrapper dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Audit npm wrapper dependencies
+        run: npm audit --audit-level=moderate
+
+      - name: Syntax-check launcher script
+        run: node --check bin/comfy-preflight.js
+
+      - name: Verify npm tarball shape
+        run: npm pack --dry-run
+
+  site-changes:
+    name: Detect site changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.filter.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check if site or site workflows changed
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            DIFF_SPEC="${BASE_SHA}...${HEAD_SHA}"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            DIFF_SPEC="${BEFORE_SHA}..${HEAD_SHA}"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$DIFF_SPEC" -- site/ .github/workflows/ci.yml .github/workflows/pages.yml | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  site-check:
+    name: Validate docs site
+    needs: site-changes
+    if: needs.site-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Audit site dependencies
+        working-directory: site
+        run: npm audit --audit-level=moderate
+
+      - name: Type-check site
+        working-directory: site
+        run: npm run check
+
+      - name: Build site
+        working-directory: site
+        run: npm run build

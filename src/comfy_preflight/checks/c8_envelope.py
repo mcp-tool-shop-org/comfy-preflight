@@ -185,16 +185,22 @@ def check_declared_envelope(
             parameters_checked=(),
         )
 
-    evaluated.append("envelope_bands")
+    class_cache: dict[tuple[frozenset[str], str], list[tuple[str, float]]] = {}
+    seen_entries: set[int] = set()
 
     for loaded, entry in covered:
         # The entry renders its own authority, because a vendor citation and a studio measurement
         # are different things and a finding must not blur them into "the source says".
         citation = entry.citation
+        entry_id = id(entry)
+        first_for_entry = entry_id not in seen_entries
+        seen_entries.add(entry_id)
 
         # -- the bands the card DOES document --------------------------------------
         for band in entry.bands:
-            operands = _resolve_band_operands(graph, loaded, band)
+            if not band.linked and not first_for_entry:
+                continue
+            operands = _resolve_band_operands(graph, loaded, band, class_cache)
             if not operands:
                 where = "reading from" if band.linked else "of class"
                 declined.append(
@@ -207,6 +213,8 @@ def check_declared_envelope(
                     )
                 )
                 continue
+            if "envelope_bands" not in evaluated:
+                evaluated.append("envelope_bands")
             for node_id, value in operands:
                 checked.append((node_id, band.parameter, value))
                 if band.contains(value):
@@ -231,9 +239,12 @@ def check_declared_envelope(
                     )
                 )
 
+        if not first_for_entry:
+            continue
+
         # -- the parameters the STUDIO measured, where the vendor documents nothing -
         for ladder in entry.ladders:
-            operands = _nodes_of_classes(graph, ladder.node_classes, ladder.parameter)
+            operands = _nodes_of_classes(graph, ladder.node_classes, ladder.parameter, class_cache)
             if not operands:
                 declined.append(
                     (
@@ -277,7 +288,9 @@ def check_declared_envelope(
 
         # -- the parameters the card is known NOT to document ----------------------
         for absence in entry.documented_absent:
-            operands = _nodes_of_classes(graph, absence.node_classes, absence.parameter)
+            operands = _nodes_of_classes(
+                graph, absence.node_classes, absence.parameter, class_cache
+            )
             if not operands:
                 declined.append(
                     (
@@ -304,7 +317,14 @@ def check_declared_envelope(
         notes.extend(entry.notes)
 
     # Findings are advisory by construction: this check has no raise path at all.
-    verdict = Verdict.ADVISORY if findings else Verdict.PASS
+    # If every band and ladder declined (no parameter was checked), report NOT_APPLICABLE
+    # rather than a false PASS.
+    if findings:
+        verdict = Verdict.ADVISORY
+    elif checked:
+        verdict = Verdict.PASS
+    else:
+        verdict = Verdict.NOT_APPLICABLE
     return CheckResult(
         verdict=verdict,
         clauses_evaluated=tuple(evaluated),
@@ -339,7 +359,10 @@ def _rungs_rendered(ladder: MeasuredLadder, value: float) -> str:
 
 
 def _resolve_band_operands(
-    graph: Graph, loaded: LoadedCheckpoint, band: Band
+    graph: Graph,
+    loaded: LoadedCheckpoint,
+    band: Band,
+    class_cache: dict[tuple[frozenset[str], str], list[tuple[str, float]]] | None = None,
 ) -> list[tuple[str, float]]:
     """Find the nodes carrying this band's parameter, tied to THIS checkpoint where linked.
 
@@ -348,25 +371,36 @@ def _resolve_band_operands(
     other's apply node. Unlinked resolution falls back to class lookup across the graph.
     """
     if not band.linked:
-        return _nodes_of_classes(graph, band.node_classes, band.parameter)
+        return _nodes_of_classes(graph, band.node_classes, band.parameter, class_cache)
 
     out: list[tuple[str, float]] = []
+    seen: set[str] = set()
     for link in graph.consumers_of(loaded.node_id):
         node = graph.get(link.node_id)
-        if node is None or node.class_type not in band.node_classes:
+        if node is None or node.class_type not in band.node_classes or node.node_id in seen:
             continue
         value = _numeric(node.inputs.get(band.parameter))
-        if value is not None and all(nid != node.node_id for nid, _ in out):
+        if value is not None:
+            seen.add(node.node_id)
             out.append((node.node_id, value))
     return sorted(out)
 
 
 def _nodes_of_classes(
-    graph: Graph, classes: frozenset[str], parameter: str
+    graph: Graph,
+    classes: frozenset[str],
+    parameter: str,
+    class_cache: dict[tuple[frozenset[str], str], list[tuple[str, float]]] | None = None,
 ) -> list[tuple[str, float]]:
+    key = (classes, parameter)
+    if class_cache is not None and key in class_cache:
+        return class_cache[key]
     out: list[tuple[str, float]] = []
     for node in graph.nodes_of_class(*sorted(classes)):
         value = _numeric(node.inputs.get(parameter))
         if value is not None:
             out.append((node.node_id, value))
-    return sorted(out)
+    result = sorted(out)
+    if class_cache is not None:
+        class_cache[key] = result
+    return result

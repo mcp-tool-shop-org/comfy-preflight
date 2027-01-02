@@ -1,24 +1,26 @@
 # comfy-preflight: how it works
 
-Mapped at 2026-12-08 from commit ccb2978 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit e549b20 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Python (35 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
+9 parts, mostly Python (36 files), Astro (3), TypeScript (3), CSS (2) and JavaScript (2). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
 
-## What changed since 2026-12-05 (cb1bced)
+## What changed since 2026-12-08 (ccb2978)
 
-- fuzz now imports src.
-- tests now imports fuzz.
-- CI's pull request trigger now also names `fuzz/**` and `uv.lock`.
-- CI's push trigger now also names `fuzz/**` and `uv.lock`.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. It runs no file this map can see.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 6 files added and 20 changed content, across 6 parts.
+- CI's pull request trigger now also names `bin/**`, `package-lock.json`, `package.json` and `site/**` and no longer names `site/astro.config.mjs`, `site/package-lock.json` and `site/package.json`.
+- CI's push trigger now also names `bin/**`, `package-lock.json`, `package.json` and `site/**` and no longer names `site/astro.config.mjs`, `site/package-lock.json` and `site/package.json`.
+- CI now also runs site/astro.config.mjs and site/src/.
+- And 1 more change to a door.
+- .github/workflows/ci.yml is now read by .github/workflows/ci.yml and tests/test_wave_g7_p2_remediation.py.
+- .github/workflows/pages.yml is now read by .github/workflows/ci.yml and tests/test_wave_g7_p2_remediation.py.
+- codecov.yml is now read by tests/test_wave_g7_p2_remediation.py.
+- And 8 more new writers and readers of places.
+- 4 files added and 26 changed content, across 6 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 12 paths; on a push touching 12 paths; or by hand. Runs verify.py and tests/; checks src/.
+1. **CI.** On a pull request touching 13 paths; on a push touching 13 paths; or by hand. Runs verify.py, site/astro.config.mjs, site/src/ and 16 more; checks bin/comfy-preflight.js and src/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs verify.py and tests/; builds src/comfy_preflight/cli.py; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. Runs no file this map can see.
@@ -27,7 +29,7 @@ Mapped at 2026-12-08 from commit ccb2978 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs verify.py in the repository root and tests/ in tests; it checks src/ in src.
+1. The workflow runs verify.py in the repository root, site/astro.config.mjs and site/src/ in the site, and tests/ in tests; it checks bin/comfy-preflight.js in bin and src/ in src.
 2. That reaches fuzz (1 file).
 3. It uploads coverage to Codecov.
 
@@ -52,7 +54,9 @@ CI writes nothing this map can see.
 - **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is run as a child process by 1 part (the repository root) and sits on the path of 2 doors.
 - **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
+- **bin** is imported by no other part and sits on the path of 2 doors.
 - **the repository root** is imported by no other part and sits on the path of 2 doors.
+- **the site** is imported by no other part and sits on the path of 2 doors.
 - **tests/fixtures/graphs/** is written by tools and read by .github, the repository root and tools, and by 1 test; a hand edit reaches every reader.
 
 ## What tends to change together
@@ -95,7 +99,7 @@ Beside the path, src/comfy_preflight/cli.py also calls src/comfy_preflight/regis
 
 - 2 imports could not be resolved: `tests/test_packaging.py` imports a path built at run time, twice.
 - 1 write and 3 reads use paths built at run time and are not named here.
-- 4 writes and 5 reads go to a path their caller passes, not to this repository.
+- 4 writes and 6 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

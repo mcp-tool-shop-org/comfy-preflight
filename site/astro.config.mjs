@@ -14,10 +14,14 @@ export default defineConfig({
         // A LOCAL file — external HTTPS URLs fail Vite's ESM loader. The square gate icon
         // rather than the wide wordmark: a 2.96:1 wordmark in a Starlight header shrinks to
         // an unreadable smear, and the icon is a purpose-drawn second drawing, not a crop.
+        // Empty alt because `replacesTitle: false` renders the visible site title beside it.
         src: './src/assets/icon.png',
-        alt: 'comfy-preflight',
-        href: '/comfy-preflight/',
+        alt: '',
         replacesTitle: false,
+      },
+      components: {
+        Search: './src/components/Search.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       description: 'A gate that runs on a ComfyUI workflow graph in the seconds before submission and halts a submission that would spend credits producing a known-wrong result. Zero-prerequisite npx launcher — no Python needed.',
       disable404Route: true,

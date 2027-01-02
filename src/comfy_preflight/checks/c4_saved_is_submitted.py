@@ -18,12 +18,16 @@ question — *did a parameter move between save and submit* — and a byte compa
 wrongly in both directions. Keeping them separate is deliberate; the distinction cost this repo
 a red CI leg when git's line-ending conversion made a byte claim true on one platform only.
 
-## Numeric comparison
+## Numeric and boolean comparison
 
-Values are compared with `==`, which in Python makes `1 == 1.0` true. That is the intended
+Numeric values compare with `==`, which in Python makes `1 == 1.0` true. That is the intended
 reading: a re-dump that renders a seed as `770700` or `770700.0` has not moved the seed. A
 comparison strict about int-versus-float would report a difference where no value changed, which
 is the false-halt this check exists to avoid.
+
+Python's `bool` is a subclass of `int`, so naive `==` also treats `True == 1` and `False == 0`
+as equal. JSON booleans and numbers are distinct types, so `_values_equal` distinguishes `bool`
+from numeric values both at top level and inside nested lists and dicts.
 """
 
 from __future__ import annotations
@@ -45,6 +49,27 @@ class CheckResult:
     nodes_compared: int
     inputs_compared: int
     notes: tuple[str, ...] = ()
+
+
+def _values_equal(a: Any, b: Any) -> bool:
+    """Compare JSON-parsed values preserving int/float equivalence while distinguishing bool."""
+    stack: list[tuple[Any, Any]] = [(a, b)]
+    while stack:
+        x, y = stack.pop()
+        if isinstance(x, bool) or isinstance(y, bool):
+            if type(x) is not type(y) or x != y:
+                return False
+        elif isinstance(x, list) and isinstance(y, list):
+            if len(x) != len(y):
+                return False
+            stack.extend(zip(x, y))
+        elif isinstance(x, dict) and isinstance(y, dict):
+            if x.keys() != y.keys():
+                return False
+            stack.extend((x[k], y[k]) for k in x)
+        elif x != y:
+            return False
+    return True
 
 
 def _render(value: Any) -> str:
@@ -155,7 +180,7 @@ def check_saved_is_submitted(saved: Graph, submitted: Graph) -> CheckResult:
                             input_name=name,
                         )
                     )
-            elif av != bv:
+            elif not _values_equal(av, bv):
                 defects.append(
                     Defect(
                         code="VALUE_CHANGED",

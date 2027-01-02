@@ -13,7 +13,8 @@ junit.xml
 htmlcov/
 site/.astro/
 
-# site build artifacts
+# site & npm wrapper artifacts
+node_modules/
 site/.astro/
 site/dist/
 site/node_modules/
